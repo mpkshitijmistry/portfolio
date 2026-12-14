@@ -68,10 +68,14 @@ function Action({ href, download = false, children }) {
   )
 }
 
-function Portrait({ src, position = '50% 50%' }) {
+function Portrait() {
   return (
     <div className="formal-photo">
-      {src ? <img src={src} alt="Kshitij Mistry" style={{ objectPosition: position }} /> : 'YOUR PHOTOGRAPH'}
+      <img
+        src="/images/formal-portrait.webp"
+        alt="Professional portrait of Kshitij Mistry"
+        style={{ objectPosition: 'center' }}
+      />
     </div>
   )
 }
