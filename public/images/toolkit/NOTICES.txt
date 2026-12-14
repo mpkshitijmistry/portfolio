@@ -1,0 +1,18 @@
+Toolkit SVGs from Simple Icons, unchanged except for filenames.
+https://github.com/simple-icons/simple-icons/tree/15.0.0/icons
+Excel and Power BI come from the earlier release at
+https://github.com/simple-icons/simple-icons/tree/11.15.0/icons
+
+Git logo by Jason Long, displayed in monochrome under CC BY 3.0.
+https://git-scm.com/downloads/logos
+https://creativecommons.org/licenses/by/3.0/
+
+JavaScript logo by Christopher Williams. See javascript-LICENSE.txt.
+https://github.com/voodootikigod/logo.js
+
+Brand rights remain with their respective owners. The collection's CC0
+dedication does not grant trademark rights. Confirm permission for display
+and monochrome treatment before publishing, particularly for these marks.
+https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+https://www.mysql.com/about/legal/logos.html
+https://github.com/logos

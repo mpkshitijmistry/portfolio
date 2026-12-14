@@ -1,0 +1,83 @@
+import { useEffect, useState } from 'react'
+import AngularSurface from './AngularSurface.jsx'
+import DisplayText from './DisplayText.jsx'
+import HeroSection from './HeroSection.jsx'
+import '../styles/ContactClosing.css'
+
+const interval = [0.48, 0.6]
+const keyboardInterval = [0.8, 1]
+const title = "LET'S MAKE IT HAPPEN."
+
+function returnHero(track, progress, advancing) {
+  // Leave one pixel of tolerance for rounding the document's scroll extent.
+  const matched = progress > 0.99 && track.getBoundingClientRect().bottom <= window.innerHeight + 1
+  const lift = matched ? 1 : Math.max(0, (progress - interval[1]) / (1 - interval[1]))
+  const correction = matched ? -track.firstElementChild.getBoundingClientRect().top : 0
+  track.style.setProperty('--return-y', `calc(${-100 * lift}% + ${correction}px)`)
+  if (advancing && matched) {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+}
+
+function backToTop() {
+  document.querySelector('main').focus({ preventScroll: true })
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
+
+function ClosingContent({ copy }) {
+  const Heading = copy ? 'div' : 'h2'
+  const Link = copy ? 'div' : 'a'
+  return (
+    <div className="closing-content">
+      <div className="closing-pair">
+        <span>HAVE SOMETHING IN MIND?</span><span>DON'T BE A STRANGER.</span>
+      </div>
+      <Heading>
+        <Link className="closing-link" href={copy ? undefined : '#/contact'} aria-label={copy ? undefined : title}>
+          <DisplayText lineWidth={637}>LET'S MAKE</DisplayText>
+          <DisplayText lineWidth={637}>IT HAPPEN.</DisplayText>
+          <svg className="closing-arrow" aria-hidden="true" viewBox="0 0 200 96">
+            <path d="M0 33H137L103 0H151L200 48L151 96H103L137 63H0Z" />
+          </svg>
+        </Link>
+      </Heading>
+      <div className="closing-pair">
+        <span>VADODARA, INDIA</span><span>GOOD THINGS START WITH A CONVERSATION.</span>
+      </div>
+    </div>
+  )
+}
+
+export default function ContactClosing() {
+  const [keyboard, setKeyboard] = useState(false)
+
+  useEffect(() => {
+    function useKeyboard(event) {
+      if (['End', 'Tab', 'PageDown', 'ArrowDown', ' '].includes(event.key)) setKeyboard(true)
+    }
+    function usePointer() {
+      setKeyboard(false)
+    }
+    const controller = new AbortController()
+    const options = { passive: true, signal: controller.signal }
+    window.addEventListener('keydown', useKeyboard, options)
+    window.addEventListener('pointerdown', usePointer, options)
+    window.addEventListener('wheel', usePointer, options)
+    return () => controller.abort()
+  }, [])
+
+  return (
+    <>
+      <AngularSurface className={keyboard ? 'closing keyboard-end' : 'closing'}
+        interval={keyboard ? keyboardInterval : interval} onProgress={keyboard ? undefined : returnHero}>
+        {copy => (
+          <>
+            <ClosingContent copy={copy} />
+            <HeroSection decorative />
+          </>
+        )}
+      </AngularSurface>
+      <button type="button" className="closing-top" onClick={backToTop}>BACK TO TOP</button>
+    </>
+  )
+}

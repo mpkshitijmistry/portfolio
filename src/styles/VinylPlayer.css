@@ -1,0 +1,111 @@
+.vinyl-player__mute span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #eee9df;
+  clip-path: var(--black-clip, inset(100%));
+  pointer-events: none;
+}
+
+.vinyl-player__mute:is(:active, [data-key-press]) span { color: inherit; }
+
+.vinyl-player {
+  --diameter: clamp(78px, 15vw, 120px);
+  --slide-time: 500ms;
+
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: var(--diameter);
+  height: var(--diameter);
+  transform: translate(-50%, -50%);
+  transition: transform var(--slide-time) cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+}
+
+.vinyl-player[data-expanded="true"] {
+  transform: translate(24px, -50%);
+}
+
+.vinyl-player button {
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vinyl-player__record {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.vinyl-player__mute {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 28px;
+  color: #000;
+  font: 400 12px/1 Arial, sans-serif;
+  visibility: hidden;
+}
+
+.vinyl-player[data-expanded="true"] .vinyl-player__mute {
+  visibility: visible;
+  transition: visibility 0s var(--slide-time);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-player {
+    --slide-time: 0s;
+  }
+}
+.vinyl-player button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.vinyl-player__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle closest-side, transparent 0 1.4px, #ffffff17 1.8px, transparent 2.3px),
+    conic-gradient(from 30deg, #090909, #272727 12%, #101010 20%, #070707 47%, #292929 62%, #101010 72%, #090909);
+  box-shadow: inset 0 0 0 2px #080808;
+  animation: vinyl-spin 4s linear infinite paused;
+}
+
+.vinyl-player__disc img {
+  width: 45%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.vinyl-player__disc::after {
+  content: '';
+  position: absolute;
+  width: 4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #080808;
+}
+
+@keyframes vinyl-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl-player__disc[data-playing="true"] {
+    animation-play-state: running;
+  }
+}

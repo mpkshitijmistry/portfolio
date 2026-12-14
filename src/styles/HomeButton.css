@@ -1,0 +1,62 @@
+#home-button {
+  position: fixed;
+  z-index: 5;
+  top: clamp(0px, 50dvh - 112px, 24px);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 14vw, 120px);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #eee9df;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#home-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #080808;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+#home-button svg {
+  max-width: 74%;
+}
+
+#home-button:is(:focus-visible, :active, [data-key-press], [data-touch-press])::before {
+  background: var(--color-accent);
+}
+
+#home-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  #home-button:hover::before {
+    background: var(--color-accent);
+  }
+}
+
+@media (max-width: 600px) {
+  #home-button {
+    width: 72px;
+  }
+
+  [id="home-button"] + main {
+    padding-left: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #home-button {
+    animation: uncover 330ms cubic-bezier(.76, 0, .18, 1) backwards;
+  }
+}

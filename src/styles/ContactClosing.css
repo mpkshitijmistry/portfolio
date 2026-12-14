@@ -1,0 +1,115 @@
+.angular.closing {
+  --surface: var(--color-accent);
+  --travel: 215svh;
+  --ink: #080808;
+}
+
+.closing .angular-stage { overflow: clip; }
+.closing .closing-content { transform: translateY(var(--return-y, 0%)); }
+.closing .hero {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(100% + var(--return-y, 0%)));
+  pointer-events: none;
+  user-select: none;
+}
+
+.closing .angular-mask .hero__center svg:first-child { color: var(--paper); }
+.closing .angular-mask .hero { color: var(--ink); }
+.closing-top { display: none; }
+.angular.closing.keyboard-end { --travel: 129svh; }
+.keyboard-end .closing-content { transform: none; }
+.keyboard-end .hero { display: none; }
+
+.closing-content {
+  box-sizing: border-box;
+  width: min(100%, 190svh);
+  justify-self: center;
+  display: grid;
+  align-content: center;
+  gap: clamp(15px, 4svh, 60px);
+  padding: 16px var(--edge) 16px calc(clamp(78px, 15vw, 120px) + 34px);
+}
+
+.closing-pair {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.closing-pair span:last-child { text-align: right; }
+
+.closing-pair:last-child {
+  border-top: 1px solid;
+  padding-top: 1em;
+}
+
+.closing .closing-link {
+  display: grid;
+  gap: min(1.5vw, 2.5svh);
+  color: inherit;
+  text-decoration: none;
+}
+
+.closing-link .closing-arrow {
+  justify-self: end;
+  width: 23%;
+  color: var(--ink);
+}
+
+.closing:has(a:focus-visible) .closing-link {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.closing:has(a:is(:focus-visible, :active, [data-key-press])) .angular-mask .closing-link {
+  color: var(--ink);
+}
+
+.closing:has(a:is(:focus-visible, :active, [data-key-press])) .closing-arrow {
+  color: var(--paper);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .closing:has(a:hover) .angular-mask .closing-link { color: var(--ink); }
+  .closing:has(a:hover) .closing-arrow { color: var(--paper); }
+}
+
+@media (max-width: 760px) {
+  .angular.closing { --travel: 170svh; }
+  .angular.closing.keyboard-end { --travel: 102svh; }
+  .closing-content { padding-left: var(--record-space); }
+  .home:has(+ .vinyl-player[data-expanded="true"]) .closing-content {
+    padding-left: calc(clamp(78px, 15vw, 120px) + 30px);
+  }
+  .closing-link .closing-arrow { width: 36%; margin-top: 5vw; }
+  .closing-pair { font-size: 10px; }
+  .closing-pair span:first-child { min-width: 34%; }
+}
+
+@media (max-height: 500px) {
+  .closing-content { width: min(100%, 150svh); gap: 12px; }
+  .closing-link .closing-arrow { width: 19%; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .angular.closing, .angular.closing.keyboard-end { --travel: 0px; }
+  .closing .hero { display: none; }
+  .closing .closing-content { transform: none; padding-bottom: 84px; }
+  .closing-top {
+    display: block;
+    margin: -68px auto 0;
+    position: relative;
+    min-height: 44px;
+    padding: 0 20px;
+    border: none;
+    background: #080808;
+    color: #eee9df;
+    font: 700 13px Arial, sans-serif;
+    cursor: pointer;
+  }
+  .closing-top:focus-visible { outline: 2px solid #eee9df; outline-offset: 3px; }
+}

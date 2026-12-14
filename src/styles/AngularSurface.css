@@ -1,0 +1,40 @@
+.angular {
+  --travel: 250svh;
+  --surface: #080808;
+  --paper: #eee9df;
+}
+
+.angular::after {
+  content: '';
+  display: block;
+  height: var(--travel);
+}
+
+.angular-stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: grid;
+}
+
+.angular-mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  background: var(--surface);
+  color: var(--paper);
+  pointer-events: none;
+  user-select: none;
+  clip-path: inset(0 0 0 100%);
+}
+
+@media (max-width: 700px) {
+  .angular { --travel: 180svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .angular { --travel: 0px; }
+  .angular-stage { position: relative; }
+  .angular-mask { clip-path: none; }
+}

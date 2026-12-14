@@ -1,0 +1,167 @@
+﻿# Project KM — Portfolio Development Rules
+
+## Development workflow
+
+- Build only one component or design element at a time.
+- Implement only what is explicitly requested.
+- Never generate an entire page independently.
+- Never modify previously approved components without permission.
+- Ask before installing additional dependencies.
+- Stop after completing the requested task.
+
+## Design philosophy
+
+- Never use emojis anywhere in Project KM, including future components, headings, copy, navigation, buttons, fields, placeholders, validation, notifications and decoration. Minimal SVG arrows and functional monochromatic icons are permitted.
+
+- Prioritise originality and intentional design.
+- Avoid generic AI-generated website aesthetics.
+- Do not introduce gradients, glassmorphism, glowing effects, rounded cards or decorative elements unless explicitly requested.
+- Follow the provided visual references closely.
+- Pay attention to typography, spacing, alignment and proportions.
+- Never add placeholder content without permission.
+
+## Code standards
+
+- Use reusable React components.
+- Maintain clean and organised CSS.
+- Ensure responsive layouts.
+- Prioritise performance and accessibility.
+- Avoid unnecessary dependencies and overengineering.
+- Check for errors after every implementation.
+
+## Current project
+
+- Name: Project KM
+- Framework: React + Vite
+- Hosting: Vercel
+- Owner: Kshitij Mistry
+- Design direction: To be established incrementally through visual references.
+
+## Official favicon and browser title
+
+- Preserve the approved artwork in public/favicon.png exactly as supplied. The brick-red square contains a slanted cream angular exclamation mark with black hand-drawn doodles. Never add initials or lettering, redraw, recolour or crop it.
+- Derive browser and Apple touch icons from the full square artwork. Keep the favicon exclusive to browser metadata and use “Kshitij Mistry — Portfolio” for the homepage title.
+
+## SEO and public routes
+
+- Keep the approved head metadata in shared/seo.js. The Vite plugin in build/seo.js emits static HTML heads for / (Kshitij Mistry — Portfolio), /me (About Me — Kshitij Mistry), /formal (Resume & Qualifications — Kshitij Mistry) and /contact (Contact — Kshitij Mistry). Preserve each unique description. Vercel cleanUrls serves these HTML files directly. Page bodies still require React.
+- Existing hash controls and bookmarks below are supported aliases. App.jsx replaces the fragment with the corresponding public path in the same history entry and updates metadata on navigation and history traversal. Share clean paths. Register new public pages in both internalPages and the metadata map only when implemented. Never include WORK, API endpoints or decorative content in the sitemap.
+- Keep one primary heading, main landmark and named navigation per rendered page. Retain meaningful accessible labels for SVG typography, links and controls. Exclude decorative copies and looping heroes from the accessibility tree. Preserve the visual design, all animation timing, contact backend and audio.
+- Maintain accurate Schema.org WebSite, ProfilePage, WebPage and ContactPage JSON-LD with verified Person facts only. Keep private details, contact credentials and unsupported claims out of all public metadata. Use matching Open Graph and Twitter titles and descriptions. Add the approved 1200 × 630 PNG at public/images/social-preview.png and review its alt text in shared/seo.js before building. Without it, omit image tags and use a summary card.
+- Keep development and preview HTML noindex, nofollow. Allow robots to read that directive. Only enable indexing with a confirmed public domain. In Vercel set SITE_ORIGIN for Production only to the exact HTTPS origin without a path or trailing slash. Ensure VERCEL_ENV is available as production during the build. Rebuild with npm run build and deploy only when authorised. This generates one canonical and og:url per route, dist/sitemap.xml and the Sitemap line in dist/robots.txt. Without both settings the build omits public URLs and sitemap and remains noindex.
+- After launch check direct pages, canonical targets, robots.txt, sitemap.xml and social image responses on the confirmed host. Verify ownership and submit the sitemap in Google Search Console. Keep previews excluded. Never use localhost, a placeholder origin or an inferred deployment host for published URLs.
+
+## Approved background
+
+- The interactive grey and black zigzag background is approved and finalised.
+- Do not modify its colours, geometry, spacing, animation, spring physics or implementation unless the user explicitly requests the change.
+- Build all future components on top of the existing background.
+
+## Animation and interaction reference
+
+- Monument.tv is the primary animation and interaction reference for this entire portfolio.
+- Before implementing any future animation, transition, hover effect, click effect, reveal, navigation movement or micro-interaction, study the corresponding behaviour on [Monument.tv](https://monument.tv/) where accessible.
+- Adapt its animation principles to our existing visual identity.
+- Do not introduce generic animation presets or unrelated effects.
+- Preserve all previously approved animations unless explicitly instructed otherwise.
+
+## Interaction colour
+
+- Navigation buttons and the arrow use immediate #B84A39 feedback on hover, keyboard focus and touch press. Selection never retains the accent.
+- Toolkit cards use their assigned warm off-white or brick-red background on hover-capable devices only. Keep them informational.
+- All unrelated controls, including the vinyl player controls, retain press-only #B84A39 feedback.
+- Use `--color-accent` for buttons, navigation items, links and interactive icons. Use currentColor for icons.
+- For press-only controls, apply the colour instantly on mouse, touch or keyboard press and restore the default immediately on release or cancellation. Never retain it for hover, focus, selection or toggle states. Do not use colour transitions or delayed resets.
+- Keep the vinyl record and album artwork unchanged.
+
+## Global HOME control
+
+- Mount one reusable HomeButton in Layout above the vinyl player, flush left and fixed 24px from the top on standard screens. Reserve clearance on narrow screens. Never add page-specific HOME links.
+- Register each future internal page in internalPages. Only registered internal routes show HOME. Keep it completely absent on the homepage and during loading.
+- Centre upright warm off-white display lettering on a near-black parallelogram. Clip only the HOME background using `polygon(8% 0, 100% 0, 92% 100%, 0 100%)` so the focus outline and touch target stay intact. Switch the background immediately to brick red on hover, keyboard focus or touch press. Respect reduced motion for the clipping masks.
+- HOME returns to the top of #/ and closes the sidebar. Preserve history, the background, music position, playback or mute state and vinyl expansion without replaying the loader.
+
+## Homepage
+
+- The full-viewport hero retains the original KSHITIJ MISTRY lettering. KSHITIJ permanently uses #B84A39 as the sole decorative exception to the press-only rule. MISTRY stays #080808.
+
+- Centre the loader’s two stacked KNOK words and one oversized exclamation mark on their right as a single composition. The mark spans both lines and shares their inward mask. Preserve word size, line spacing, shutter and timing.
+- Start the looping Lifafa track at 30% volume when loading completes. If autoplay is blocked, retry on the first permitted interaction. Stop retries on playback or manual control and sync vinyl rotation to actual playback.
+- MY TOOLKIT follows immediately in natural scroll order. Preserve the continuous fixed background, player and sidebar.
+- Keep the responsive mosaic rectangular and asymmetrical, with narrow gaps, sharp black panels and centred logo space above each name. React is largest, followed by prominent Python, Power BI and Figma panels.
+- Map each tool to its local SVG filename in public/images/toolkit/. Use centred, contained monochrome masks with currentColor in the reserved areas. Logos inherit the card reveal and text colour immediately without independent animations. Check the asset notices and confirm brand permissions before publication.
+- The final list is React, JavaScript, HTML, CSS, Python, MySQL, Microsoft Excel, Power BI, Git, GitHub, Vite, MongoDB, Node.js, n8n and Figma.
+
+### CONTINUOUS ANGULAR SCROLLING
+
+- Preserve the hero and MY TOOLKIT exactly. After the toolkit, keep the original interactive grey canvas mounted beneath the entire composition. Never replace it with a colour fade. Monument.tv remains the permanent motion reference. No emojis.
+- Drive one opaque #080808 angular sheet from actual scroll progress within its own sticky region. Enter from the right during 0–21%, hold full coverage through 75% across the manifesto and marquee, then exit left to restore the original interactive grey background. Reverse naturally on upward scroll. Never hijack wheel, touch or keyboard scrolling or use autoplay.
+- Use one polygon for the sheet and its synchronized colour mask. Align both text layers exactly. Keep one semantic heading and one real link. The decorative copy must be aria-hidden and pointer-transparent. Keep navigation and vinyl controls accessible throughout.
+- Introduce “A LITTLE ABOUT THE MIND BEHIND THE SCREEN.” above NOT JUST / A DEVELOPER. / A CURIOUS / MIND. On grey, use near-black for the first two lines and brick red for the last two. On black use warm off-white throughout. Follow with “Technology is just one part of the story.”
+- MORE ABOUT ME opens #/me through normal internal navigation. Preserve history, playback, player state and keyboard focus. Invert its near-black and off-white colours along the surface edge. Hover and press use immediate brick red with off-white text.
+- After the manifesto, scroll BUILD — EXPERIMENT — LEARN — REPEAT — horizontally to the left on the same black sheet. Reverse on upward scroll and stop with scrolling. Use warm off-white lettering and separators on black, near-black on grey and brick red for EXPERIMENT throughout. Clip locally, mask both layers together and hide decorative repetitions from assistive technology.
+- Leave a compact grey handoff after the black exit. The future selected work preview belongs here before the final CONTACT composition. Never add an empty placeholder. Bring in a brick-red angular surface from the right and retain full coverage for the closing composition until further downward scrolling.
+- Set HAVE SOMETHING IN MIND? and DON'T BE A STRANGER. above LET'S MAKE IT HAPPEN. The two-line heading and bold right arrow form one accessible #/contact link. Use a single semantic heading. Mask the near-black heading to warm off-white on red. Keep the arrow near-black by default. Invert the covered heading and arrow on hover or keyboard focus without changing the surface. Separate VADODARA, INDIA and GOOD THINGS START WITH A CONVERSATION. from the link with a thin rule.
+- Use the same sheet geometry to keep MUTE and UNMUTE warm off-white over black, including partial coverage. Preserve their original dark colour over grey and red, existing press feedback and player behaviour.
+- Adapt type, arrow size and clearance responsively. Use 410svh of travel for the combined black sequence and 215svh for the closing surface including its return, shortened to 320svh and 170svh on narrow screens. Reduced motion presents static, readable compositions and functional links without scroll travel. Monument.tv remains the permanent animation reference. Never use emojis.
+
+### CONTINUOUS ANGULAR LOOPING
+
+- Loop only on the homepage and only forwards. Keep LET'S MAKE IT HAPPEN. and its arrow fully clickable at rest. Continued downward scrolling after the red hold moves the same sheet left and restores the original interactive grey canvas. Keep both typography layers synchronized with the irregular edge.
+- Reuse HeroSection for the returning hero at every viewport size. Its visual copies must be aria-hidden, pointer-transparent and free from entrance animations and duplicate IDs. Once the returning viewport matches the original, reset instantly to the top in the scroll frame. Never reverse-loop, reload, replay the loader, restart the original hero, change URL or history, move focus or remount the canvas, player or navigation.
+- Preserve music position, volume, playback, vinyl expansion and sidebar state. Keep all existing controls accessible. Preserve native scrolling and dispose of listeners and frames on navigation.
+- Keyboard navigation and End keep a conventional CONTACT ending. Reduced motion disables the return transition and automatic reset and provides a visible, keyboard-accessible BACK TO TOP control.
+
+## ME page
+
+- ME closes the sidebar and opens #/me. HOME returns to #/. Keep browser history, the fixed background, sidebar and mounted player across routes. Preserve uninterrupted playback, mute and expanded state. Never replay the loader internally.
+- 01 / A LITTLE ABOUT ME opens with HELLO, then I'M KSHITIJ. The name and period stay brick red as an additional permanent exception. Keep the portrait placeholder YOUR PHOTOGRAPH until a local image is supplied. Pair it with the approved introduction below and emphasise the last three lines.
+
+I'm Kshitij, a computer science student, creative technologist and curious mind based in Vadodara, India.
+
+I work at the intersection of technology, design, data and business. I'm interested in more than just building websites — I want to understand how businesses work, what makes them grow and how technology can make things simpler.
+
+From creating digital experiences and exploring marketing strategies to turning raw data into meaningful insights and automating repetitive tasks, I enjoy connecting the dots between ideas and execution.
+
+Always curious.
+Always experimenting.
+Always a work in progress.
+
+- A thin divider introduces 02 / WHAT I BRING TO THE TABLE and LET'S MAKE THINGS HAPPEN. Stack the four display words with diagonal arrows beside one stable near-black panel. Stack the columns on small screens. Use brick-red section labels, off-white copy and plain uppercase metadata.
+- Hover or keyboard focus highlights one word in brick red and reveals its content. Keep the panel readable and selectable while crossing into it. Reset on leaving the composition. Tap to select, switch or tap again to reset. Preserve visible focus and native Enter and Space activation.
+- Monument.tv remains mandatory for all motion and interaction work. Use restrained entrance and viewport masks and replace panel content behind a closed mask without queued transitions. Respect reduced motion.
+
+- BUILD. From ideas to digital experiences. Whether it's a website, an e-commerce platform or custom business software, I help turn your requirements into functional digital solutions.
+- GROW. Good products deserve attention. I help brands establish their digital presence, connect with the right audiences and explore strategies for growth through social media and digital marketing.
+- UNDERSTAND. There's a story behind every number. I turn raw business and e-commerce data into meaningful insights, helping identify sales trends, customer behaviour and opportunities for growth.
+- AUTOMATE. Work smarter, not harder. From repetitive business processes to website and WhatsApp chatbots, I build automation solutions designed to save time and simplify everyday operations.
+
+Close with ALWAYS CURIOUS. ALWAYS EXPERIMENTING. and STILL FIGURING THINGS OUT.
+
+## CONTACT page
+
+- CONTACT closes the sidebar and opens #/contact using the same persistent shell and browser history as ME. Keep the fixed background, navigation and music uninterrupted.
+- Place 03 / CONTACT and OPEN FOR CONVERSATIONS above the two oversized display lines. HAVE AN IDEA? stays near black. LET'S TALK. is an approved permanent brick-red accent. Keep the supporting paragraph, diagonal SVG arrow, thin divider and conversation microcopy.
+- 01 / THE INQUIRY uses a sharp near-black form with warm off-white text, underlined fields and custom native radio and checkbox controls. Use immediate brick-red hover and focus feedback, visible keyboard outlines and a full-width off-white submit button that turns brick red with off-white text.
+- Default to project requests with multiple service selections and optional budget and timeline. General inquiries omit these fields from both the interface and submission data. Preserve shared values across switches. Require name, valid email and message, with accessible inline errors and focus on the first invalid field.
+- POST JSON to the same-origin /api/contact Vercel Node function in api/contact.js. Run `npm run dev` for Vite and the same handler locally. Restart after changing environment settings. Run `node --test tests/contact.test.js` for mocked delivery tests. A valid submission in the development site sends real mail when configured.
+- Keep RESEND_API_KEY, CONTACT_EMAIL and CONTACT_FROM_EMAIL exclusively on the server in root .env.local and Vercel project Environment Variables. Configure each intended environment separately and redeploy after changes. Never use VITE_ prefixes, commit secrets, log inquiry contents or return provider errors. Keep .env.example placeholder-only.
+- Send plain text with Resend from CONTACT_FROM_EMAIL to CONTACT_EMAIL only. Use the validated visitor email as Reply-To. Include the timestamp and only applicable fields. No visitor confirmations. The onboarding@resend.dev testing sender can reach only the Resend account email. Verify a sending domain and configure a sender on it before production use.
+- Share field limits, email validation and allowed options in shared/inquiry.js. Enforce validation on the server before delivery. Require same-origin browser JSON requests, limit bodies to 24 KiB, reject filled honeypots and throttle to five attempts per IP per minute per warm instance. This is not distributed protection. Evaluate a shared limiter or platform firewall before public launch.
+- Keep one request in flight. Announce sending, success and failure accessibly. Show MESSAGE SENT. and clear fields only after provider acceptance, which does not guarantee inbox receipt. Preserve data and allow retry after failure. Preserve all approved CONTACT styling and interactions.
+- 02 / THE DIRECT ROUTE uses ruled text rows with immediate brick-red link feedback. Use mailto:mpkshitijmistry000850@gmail.com and a copy control with feedback. Open https://www.linkedin.com/in/kshitij-mistry-2a4741399/ and https://github.com/mpkshitijmistry in secure new tabs.
+- Close with GOOD THINGS START WITH A CONVERSATION. and VADODARA, INDIA. Stack paired fields and service options on small screens, wrap the email and keep controls clear of the player and sidebar.
+- Monument.tv remains the mandatory reference. Keep hero, viewport and conditional reveals restrained and clipping-based. Respect reduced motion and never mask keyboard focus or interrupt typing.
+
+## FORMAL page
+
+- FORMAL closes the sidebar and opens #/formal through internalPages. Preserve global HOME, history, music, player state, loader behaviour and background. Keep the résumé professional and editorial with generous spacing, sharp black panels, warm off-white copy, small uppercase labels and thin rules. Never use emojis anywhere in Project KM.
+- Centre the 04 / FORMAL introduction under its upper-right label. Keep YOUR PHOTOGRAPH in a near-black circle (200–220px desktop) until a local portrait is supplied. Use cover and adjustable object positioning. Set KSHITIJ MISTRY. in near-black display lettering above COMPUTER SCIENCE ENGINEERING, SOFTWARE & WEB DEVELOPMENT and VADODARA, INDIA.
+- DOWNLOAD CV uses HOME geometry, upright lettering and a monochrome download arrow. Enable only with the original unmodified public/documents/Kshitij_Mistry_Internship_CV.pdf present at build time. Download /documents/Kshitij_Mistry_Internship_CV.pdf as Kshitij_Mistry_CV.pdf using a native anchor. Never fabricate a CV or link. Use instant brick-red hover and focus backgrounds for active actions.
+- 01 / PROFESSIONAL PROFILE pairs THE PROFESSIONAL. with the approved third-year GSFC University introduction covering programming, data structures, databases, web development, practical applications and hands-on engineering experience. Retain OPEN TO SOFTWARE & WEB DEVELOPMENT INTERNSHIPS.
+- 02 / EDUCATION uses full-width 2024—2028. with only the dash brick red. GSFC University, Bachelor of Engineering (B.E.), Computer Science Engineering, Vadodara, Gujarat, India. Currently pursuing, third year. Never show CGPA, reserve space for it or substitute another statistic.
+- 03 / TECHNICAL COMPETENCIES uses numbered ruled rows for Web Development, Programming, Data & Databases, CS Fundamentals and Development Tools. Preserve the supplied lists without logos, ratings or interactions. Keep headings and indexes at 700 and skills at 600 for readability over the moving background.
+- 04 / SELECTED PROJECTS uses three informational panels. HireSwipe is a swipe-based Angular, TypeScript and Supabase recruitment platform in development. FitVerse is a wellness tracker in development with AI assistance planned. TaskFlow is a task-management company skills assessment. Never imply employment, commercial work or public deployment. Cards remain informational and non-clickable. As an exception to press-only feedback, fine-pointer hover immediately switches HireSwipe and TaskFlow to warm off-white with near-black text and FitVerse to brick red with warm off-white text. Match dividers to the text at reduced opacity and reset on exit.
+- 05 / ACHIEVEMENTS & ACTIVITIES displays 50+ coding problems, 95%+ Python using AI scores, TOP 20% contest placement and 02 hackathons co-organized. Retain active university coding club membership. Only fine hover pointers switch panels 01 and 03 to off-white with black text and 02 and 04 to brick red with off-white text. Reset instantly. No counting or selection.
+- 06 / CERTIFICATIONS indexes Cisco Python Essentials 1 & 2, AWS Academy Graduate — Cloud Foundations, Cisco Networking Basics and Coursera Python using AI. VIEW CREDENTIALS is permanently renamed VIEW CERTIFICATES. Keep the rectangular anchor opening https://www.credly.com/users/kshitij-mistry.ef90da21 in a new tab with noopener noreferrer. Both DOWNLOAD CV and VIEW CERTIFICATES must remain functional after Vercel deployment without interrupting playback. Use CONTACT’s email, LinkedIn and GitHub destinations, mailto and secure new tabs. Omit personal phone number and date of birth. Close with ALWAYS LEARNING. ALWAYS EVOLVING. and PROFESSIONAL PROFILE.
+- Keep semantic headings, keyboard access, visible focus, readable contrast and fixed-control clearance. Stack rows, projects and contact links on smaller screens. Adapt achievements from four to two to one column. Wrap email safely. Monument.tv remains the permanent reference. Use restrained stationary circular portrait and grouped typography and viewport masks with reduced-motion support.

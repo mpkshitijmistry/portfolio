@@ -1,0 +1,108 @@
+.sidebar {
+  --bar: max(44px, 4.5vw);
+  --panel: 25vw;
+  --ease: cubic-bezier(.76, 0, .18, 1);
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: var(--bar);
+  z-index: 10;
+  color: #eee9df;
+}
+
+.sidebar button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #080808;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sidebar button:enabled:hover {
+    color: var(--color-accent);
+  }
+}
+
+.sidebar button[data-touch-press],
+.sidebar button:focus-visible {
+  color: var(--color-accent);
+}
+
+.sidebar button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+.sidebar svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+}
+
+.sidebar > button svg {
+  width: 60%;
+  transition: transform 550ms var(--ease);
+}
+
+.sidebar[data-open="true"] > button svg {
+  transform: rotate(180deg);
+}
+
+#sidebar-panel {
+  position: absolute;
+  inset: 0 100% 0 auto;
+  width: var(--panel);
+  overflow: hidden auto;
+  /* Remap the live canvas from #888/#111 to #080808/#888 in sRGB. */
+  backdrop-filter: invert(1) brightness(.554112) contrast(1.941176);
+  visibility: hidden;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 600ms var(--ease) 110ms, visibility 0s 710ms;
+}
+
+.sidebar[data-open="true"] #sidebar-panel {
+  visibility: visible;
+  clip-path: inset(0);
+  transition-delay: 0s;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 12vh 6% 0;
+}
+
+.sidebar li {
+  margin-bottom: 2%;
+  clip-path: inset(0 0 100%);
+  transition: clip-path 230ms var(--ease) calc(var(--reverse) * 50ms);
+}
+
+.sidebar[data-open="true"] li {
+  clip-path: inset(0);
+  transition-duration: 360ms;
+  transition-delay: calc(280ms + var(--order) * 50ms);
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    /* Reserve space for the expanded vinyl and the toggle. */
+    --panel: min(225px, 100vw - var(--bar) - 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar > button svg,
+  .sidebar #sidebar-panel,
+  .sidebar li {
+    transition: none;
+  }
+}
+
+.sidebar li button {
+  display: block;
+  height: auto;
+  background: transparent;
+}

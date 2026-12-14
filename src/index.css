@@ -1,0 +1,35 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: white;
+}
+
+.home {
+  --edge: clamp(12px, 2.5vw, 48px);
+  --record-space: calc(clamp(39px, 7.5vw, 60px) + 10px);
+  margin-right: max(44px, 4.5vw);
+  color: #080808;
+  font: 400 clamp(11px, 0.95vw, 16px)/1.2 Arial, sans-serif;
+}
+
+.home svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+}
+
+@keyframes uncover {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+:root {
+  --color-accent: #B84A39;
+}
+
+:is(button, a[href], [role="button"]):not(.vinyl-player__record, :disabled, [aria-disabled="true"]):is(:active, [data-key-press]) {
+  color: var(--color-accent);
+}

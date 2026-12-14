@@ -1,0 +1,239 @@
+.me {
+  --space: clamp(24px, 4vw, 80px);
+  --ease: cubic-bezier(.76, 0, .18, 1);
+  margin-right: max(44px, 4.5vw);
+  padding: clamp(16px, 2.5vw, 48px);
+  padding-left: calc(clamp(78px, 15vw, 120px) + 36px);
+  color: #080808;
+  font: 500 clamp(16px, 1.5vw, 28px)/1.35 Arial, sans-serif;
+}
+
+.me svg {
+  display: block;
+  flex: none;
+}
+
+.me-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.me-label, .me-tags, .portrait {
+  font: 600 clamp(11px, .94vw, 17px)/1.35 Arial, sans-serif;
+}
+
+.me h1, .me h2 {
+  margin: calc(var(--space) * .6) 0 var(--space);
+}
+
+.me h1 svg + svg {
+  margin-top: 1%;
+}
+
+.me h2 {
+  display: flex;
+  justify-content: space-between;
+}
+
+.me-intro, .me-explore {
+  display: grid;
+  grid-template-columns: 40fr 54fr;
+  gap: 6%;
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #080808;
+  color: #eee9df;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.me-copy p + p {
+  margin-top: 1.2em;
+}
+
+.me-copy p:first-child {
+  font-size: 1.32em;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.me-capabilities {
+  margin: calc(1.6 * var(--space)) 0 var(--space);
+  padding-top: calc(var(--space) * .55);
+  border-top: 1px solid;
+}
+
+.me-explore {
+  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+  gap: 4%;
+}
+
+.me-words {
+  align-self: center;
+}
+
+.me-words button {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  padding: 1.6% 8% 1.6% 0;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: 400 clamp(18px, 2.2vw, 50px)/1 Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.me-words button[aria-pressed="true"] {
+  color: var(--color-accent);
+}
+
+.me :focus-visible {
+  outline: 2px solid #080808;
+  outline-offset: 3px;
+}
+
+.me-panel {
+  display: grid;
+  background: #080808;
+  color: #eee9df;
+  padding: clamp(18px, 2.6vw, 60px);
+  font-size: clamp(16px, 1.25vw, 24px);
+  overflow-wrap: anywhere;
+}
+
+/* All entries size one grid cell, including the visually hidden entries. */
+.me-panel__stack {
+  display: grid;
+  min-width: 0;
+}
+
+.me-panel__stack > div {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+}
+
+.me-panel__stack > [aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.me-panel .me-label {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.me-panel h3 {
+  font-size: 2.1em;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.me-tags {
+  margin-top: auto;
+  padding-top: 1.2em;
+  border-top: 1px solid #eee9df66;
+}
+
+.me-prompt {
+  justify-content: center;
+  container-type: inline-size;
+}
+
+.me-prompt h3 {
+  font-size: 8.5cqi;
+}
+
+.me-prompt span {
+  display: inline-block;
+}
+
+@media (max-width: 960px) {
+  .me-intro, .me-explore {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space);
+  }
+
+  .portrait {
+    max-width: 460px;
+  }
+
+  .me-prompt span {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .me h2 {
+    --line-width: 903;
+    display: grid;
+    grid-template-columns: 100%;
+    row-gap: 1vw;
+  }
+
+  .me {
+    padding-inline: calc(clamp(39px, 7.5vw, 60px) + 10px) 12px;
+  }
+
+  .me:has(+ .vinyl-player[data-expanded="true"]) {
+    padding-left: calc(clamp(78px, 15vw, 120px) + 32px);
+  }
+
+  .me-words button {
+    min-height: 44px;
+    padding-right: 11%;
+  }
+
+  .me-panel__stack > div:not(.me-prompt) h3 {
+    font-size: 1.65em;
+  }
+}
+
+@keyframes me-close {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 100%); }
+}
+
+.me-panel__stack[data-closing="true"] {
+  animation: me-close 100ms var(--ease) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .me h1 svg, .me [data-reveal] {
+    animation: uncover 520ms var(--ease) backwards;
+  }
+
+  .me h1 svg + svg, .me-copy[data-reveal] {
+    animation-delay: 65ms;
+  }
+
+  .me [data-waiting] {
+    animation: none;
+    clip-path: inset(100% 0 0);
+  }
+
+  .me-panel__stack[data-closing="false"] {
+    animation: uncover 175ms var(--ease) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-panel__stack[data-closing="true"] {
+    animation-duration: 0s;
+  }
+}

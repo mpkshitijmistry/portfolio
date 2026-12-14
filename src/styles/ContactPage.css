@@ -1,0 +1,356 @@
+.contact {
+  --gap: clamp(24px, 4vw, 80px);
+  --ease: cubic-bezier(.76, 0, .18, 1);
+  --paper: #eee9df;
+  --ink: #080808;
+  margin-right: max(44px, 4.5vw);
+  padding: clamp(16px, 2.5vw, 48px);
+  padding-left: calc(clamp(78px, 15vw, 120px) + 36px);
+  color: var(--ink);
+  font: 500 clamp(16px, 1.35vw, 24px)/1.4 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.contact *, .contact *::before {
+  box-sizing: border-box;
+}
+
+.contact svg {
+  display: block;
+}
+
+.contact-arrow {
+  width: 1.3em;
+  flex: none;
+}
+
+.contact-meta {
+  font: 600 clamp(11px, .95vw, 17px)/1.35 Arial, sans-serif;
+}
+
+.contact-pair, .contact-lead, .inquiry-send {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.contact-pair > :last-child {
+  text-align: right;
+}
+
+.contact h1 {
+  margin: var(--gap) 0;
+}
+
+.contact h1 svg + svg {
+  margin-top: 1%;
+  color: var(--color-accent);
+}
+
+.contact-lead {
+  font-size: clamp(21px, 2.65vw, 54px);
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  padding-bottom: var(--gap);
+  border-bottom: 1px solid;
+  margin-bottom: .55em;
+}
+
+.contact-lead p {
+  max-width: 34em;
+}
+
+.contact-lead svg {
+  width: 9%;
+  transform: rotate(90deg);
+}
+
+.contact section {
+  margin-top: calc(var(--gap) * 1.6);
+}
+
+.contact button {
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.contact :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.inquiry {
+  margin-top: 1em;
+  padding: var(--gap);
+  color: var(--paper);
+  background: var(--ink);
+  --rule: #eee9df70;
+}
+
+.inquiry h2 {
+  width: 72%;
+}
+
+.inquiry > * + *, .inquiry-project > * + * {
+  margin-top: var(--gap);
+}
+
+.inquiry [role="status"]:empty {
+  margin: 0;
+}
+
+.inquiry fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+.inquiry legend {
+  margin-bottom: .75em;
+  font-size: 1.35em;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.inquiry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.inquiry-choice {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-block: .5em;
+  gap: .8em;
+  cursor: pointer;
+  border-bottom: 1px solid #eee9df30;
+}
+
+.inquiry-choice input {
+  appearance: none;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  font-size: inherit;
+  padding: 3px;
+  border: 1px solid currentColor;
+  color: inherit;
+  cursor: pointer;
+}
+
+.inquiry-choice input[type="radio"] {
+  border-radius: 50%;
+}
+
+.inquiry-choice input:checked {
+  background: currentColor content-box;
+}
+
+.inquiry-field small, .inquiry textarea::placeholder {
+  color: #c1bdb5;
+}
+
+.inquiry-field :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: .65em 0;
+  font: inherit;
+  color: inherit;
+  background: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  color-scheme: dark;
+}
+
+.inquiry textarea {
+  resize: vertical;
+  margin-top: .5em;
+}
+
+.inquiry [role="alert"] {
+  margin-top: .5em;
+  font-size: .9em;
+}
+
+.inquiry-field :is([aria-invalid="true"], :focus), .inquiry-choice:focus-within {
+  border-color: var(--color-accent);
+}
+
+.inquiry-choice input:focus {
+  color: var(--color-accent);
+}
+
+.contact .inquiry-send {
+  width: 100%;
+  padding: 1em;
+  background: var(--paper);
+  color: var(--ink);
+  font: 800 clamp(16px, 2.2vw, 42px)/1 Arial, sans-serif;
+  letter-spacing: -.035em;
+  text-align: left;
+}
+
+.contact form button.inquiry-send:is(:focus-visible, :active, [data-key-press]) {
+  color: var(--paper);
+  background: var(--color-accent);
+}
+
+.direct {
+  margin-bottom: var(--gap);
+  border-bottom: 1px solid;
+}
+
+.direct h2 {
+  margin: .65em 0 .45em;
+}
+
+.direct > p + .direct-row {
+  margin-top: var(--gap);
+}
+
+.direct-row {
+  display: grid;
+  grid-template-columns: 20% minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5em;
+  padding-block: .85em;
+  border-top: 1px solid var(--ink);
+  font-size: clamp(20px, 2.7vw, 56px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+
+.direct-row .contact-meta {
+  letter-spacing: normal;
+}
+
+.direct a, .direct button {
+  color: inherit;
+  text-decoration: none;
+}
+
+.direct button {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  min-height: 44px;
+}
+
+.direct [role="status"] {
+  grid-column: 2 / -1;
+}
+
+.direct [role="status"]:empty {
+  display: none;
+}
+
+.direct :is(a, button):focus-visible {
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .direct :is(a, button):hover, .inquiry-choice:hover input {
+    color: var(--color-accent);
+  }
+
+  .inquiry-field:hover :is(input, textarea, select), .inquiry-choice:hover {
+    border-color: var(--color-accent);
+  }
+
+  .contact .inquiry-send:hover {
+    background: var(--color-accent);
+    color: var(--paper);
+  }
+}
+
+@media (max-width: 900px) {
+  .inquiry-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inquiry-field + .inquiry-field {
+    margin-top: var(--gap);
+  }
+
+  .inquiry h2 {
+    width: 100%;
+  }
+
+  .direct-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .direct-row > :first-child, .direct-row > a, .direct [role="status"] {
+    grid-column: 1 / -1;
+  }
+
+  .direct button {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact {
+    padding-inline: calc(clamp(39px, 7.5vw, 60px) + 10px) 12px;
+  }
+
+  .contact:has(+ .vinyl-player[data-expanded="true"]) {
+    padding-left: calc(clamp(78px, 15vw, 120px) + 32px);
+  }
+
+  .contact-pair {
+    align-items: start;
+    font-size: 10px;
+  }
+
+  .contact header .contact-pair span:first-child {
+    white-space: nowrap;
+  }
+
+  .inquiry {
+    padding: 24px 14px;
+  }
+
+  .inquiry-send {
+    gap: .5em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact h1 svg, .contact-lead, .contact [data-reveal] {
+    animation: uncover 520ms var(--ease) backwards;
+  }
+
+  .contact h1 svg + svg {
+    animation-delay: 65ms;
+  }
+
+  .contact-lead {
+    animation-delay: 130ms;
+  }
+
+  .contact [data-waiting] {
+    animation: none;
+    clip-path: inset(100% 0 0);
+  }
+
+  .inquiry-project {
+    animation: uncover 210ms var(--ease) backwards;
+  }
+
+  .contact [data-reveal]:focus-within, .inquiry-project:focus-within {
+    /* Keep focus visible without restarting the animation on blur. */
+    clip-path: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .inquiry-choice input {
+    appearance: auto;
+  }
+}

@@ -1,0 +1,56 @@
+.loader {
+  --shutter: #080808;
+  --ink: #eee9df;
+  --wordmark-width: 25vw;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: 2.5vw;
+  color: var(--ink);
+  font: 400 clamp(12px, 0.95vw, 16px)/1 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+  user-select: none;
+}
+
+.loader__shutter {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--shutter);
+}
+
+.loader__name {
+  display: block;
+  width: min(var(--wordmark-width), 100vh);
+  fill: currentColor;
+}
+
+.loader span:last-child {
+  justify-self: end;
+}
+
+@media (max-width: 760px) {
+  .loader {
+    --wordmark-width: min(50vw, 240px);
+  }
+}
+
+.loader--exiting .loader__name,
+.loader--exiting > span {
+  animation: loader-mask 500ms ease-in both;
+}
+
+@keyframes loader-mask {
+  from {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+
+  to {
+    clip-path: inset(50% 0% 50% 0%);
+  }
+}
