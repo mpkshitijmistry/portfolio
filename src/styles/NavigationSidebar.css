@@ -112,10 +112,12 @@
 
 @media (pointer: coarse) {
   .sidebar::before, #sidebar-panel {
-    min-height: 100lvh;
+    top: calc(-1 * var(--bleed-top));
+    min-height: calc(max(100%, 100lvh) + var(--bleed));
   }
 
   #sidebar-panel ul {
+    margin-top: calc(var(--bleed-top) + max(12vh, var(--safe-top)));
     max-height: calc(100svh - max(12vh, var(--safe-top)) - var(--safe-bottom));
     overflow-y: auto;
   }

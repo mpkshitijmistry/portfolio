@@ -65,6 +65,12 @@
 - On coarse pointers, use 100lvh as a minimum decorative height for the canvas and navigation backgrounds. Match the canvas drawing height to its CSS box. Retain 100dvh for the hero and sticky stages, svh scroll travel and the existing loop geometry. Preserve fixed control dimensions, playback and native scrolling.
 - Check portrait and landscape with browser controls shown and collapsed on physical iPhone Safari. Chromium inset emulation cannot verify native toolbar tint, overscroll or momentum scrolling.
 
+## Mobile Phase 01.1 — Decorative coverage and readable content
+
+- A large viewport height alone does not paint above a fixed origin. Extend the canvas, rail and panel backdrop by the shared top and bottom bleed. On touch WebKit use at least 64 CSS pixels per edge as a paint allowance even with zero insets. This is not a toolbar measurement. Keep controls and menu content aligned to the actual safe area.
+- Draw negative rows on the original grid and keep pointer coordinates relative to the viewport. Observe the canvas box, skip unchanged backing sizes and never repaint the pattern on scroll.
+- Keep native document scrolling. Clip readable layers to the reported viewport and safe insets, leaving the angular polygons and fixed controls independent. Preserve pinch zoom. Safari may composite native tint or translucency outside the page's paintable region. Verify on a physical iPhone before claiming full coverage.
+
 ## Animation and interaction reference
 
 - Monument.tv is the primary animation and interaction reference for this entire portfolio.

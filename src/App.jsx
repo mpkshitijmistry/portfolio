@@ -47,6 +47,57 @@ function usePageMetadata() {
   return route
 }
 
+// Clip only the moving content. The sticky stages and their polygon backgrounds
+// must remain free to paint behind the safe areas.
+function useSafeContent(route) {
+  useLayoutEffect(() => {
+    const touch = matchMedia('(pointer: coarse)')
+    const viewport = window.visualViewport
+    const main = document.querySelector('main')
+    const layers = main.matches('.home')
+      ? [...main.querySelectorAll(':scope > .hero, .toolkit, .manifesto, .marquee, .closing-content, .closing .hero')]
+      : [main]
+    let frame
+
+    function update() {
+      frame = 0
+      const boxes = layers.map(layer => layer.getBoundingClientRect())
+      // Pinch zoom pans across the layout viewport. Do not crop to the zoomed box.
+      const visible = viewport?.scale === 1 ? viewport : null
+      const start = visible?.offsetTop ?? 0
+      const end = start + (visible?.height ?? window.innerHeight)
+      layers.forEach((layer, index) => {
+        const { top, bottom } = boxes[index]
+        layer.style.clipPath = touch.matches
+          ? `inset(calc(var(--safe-top) + ${start - top}px) -100vw calc(var(--safe-bottom) + ${bottom - end}px))`
+          : ''
+      })
+    }
+
+    function schedule() {
+      if (!frame && touch.matches) frame = requestAnimationFrame(update)
+    }
+
+    const observer = new ResizeObserver(schedule)
+    observer.observe(main)
+    touch.addEventListener('change', update)
+    viewport?.addEventListener('resize', schedule)
+    viewport?.addEventListener('scroll', schedule)
+    window.addEventListener('resize', schedule)
+    window.addEventListener('scroll', schedule, { passive: true })
+    update()
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      touch.removeEventListener('change', update)
+      viewport?.removeEventListener('resize', schedule)
+      viewport?.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      window.removeEventListener('scroll', schedule)
+    }
+  }, [route])
+}
+
 function Layout({ route }) {
   const Page = internalPages[route]
   const previous = useRef(route)
@@ -56,6 +107,7 @@ function Layout({ route }) {
     window.scrollTo(0, 0)
     document.querySelector('main').focus({ preventScroll: true })
   }, [route])
+  useSafeContent(route)
 
   return (
     <>

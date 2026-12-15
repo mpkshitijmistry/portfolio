@@ -29,9 +29,28 @@ main:not(.home) {
   padding-bottom: max(var(--safe-bottom), var(--page-space, clamp(16px, 2.5vw, 48px)));
 }
 
+#root > canvas { top: 0; }
+
 @media (pointer: coarse) {
+  :root {
+    --bleed-top: var(--safe-top);
+    --bleed-bottom: var(--safe-bottom);
+    --bleed: calc(var(--bleed-top) + var(--bleed-bottom));
+    scroll-padding-block: var(--safe-top) var(--safe-bottom);
+  }
+
+  /* Safari can report zero safe insets even with visible toolbars.
+     Reserve extra paint only, never infer control positions from this. */
+  @supports (-webkit-touch-callout: none) {
+    :root {
+      --bleed-top: max(64px, var(--safe-top));
+      --bleed-bottom: max(64px, var(--safe-bottom));
+    }
+  }
+
   #root > canvas {
-    min-height: 100lvh;
+    top: calc(-1 * var(--bleed-top));
+    min-height: calc(max(100%, 100lvh) + var(--bleed));
   }
 }
 

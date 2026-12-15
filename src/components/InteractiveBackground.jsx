@@ -25,14 +25,14 @@ export default function InteractiveBackground() {
     const limit = spacing * 0.46
     const active = new Set()
     let lines = []
-    let width, height, density
+    let width, height, density, origin, firstRow
     let frame = 0
     let lastTime = 0
     let pointer = null
 
     function draw() {
       ctx.fillStyle = config.background
-      ctx.fillRect(0, 0, width, height)
+      ctx.fillRect(0, -origin, width, height)
       ctx.strokeStyle = config.color
       ctx.lineWidth = config.thickness
       ctx.beginPath()
@@ -46,26 +46,33 @@ export default function InteractiveBackground() {
       ctx.stroke()
     }
 
-    function resize() {
+    function resize(event) {
+      const box = canvas.getBoundingClientRect()
+      const ratio = window.devicePixelRatio || 1
+      const offset = -parseFloat(getComputedStyle(canvas).top)
+      if (event?.type !== 'change' && width === window.innerWidth && height === box.height &&
+          density === ratio && origin === offset) return
       cancelAnimationFrame(frame)
       frame = 0
       pointer = null
       active.clear()
       width = window.innerWidth
-      // Match the extended mobile surface without stretching the zigzags.
-      height = canvas.clientHeight
-      density = window.devicePixelRatio || 1
+      height = box.height
+      density = ratio
+      origin = offset
+      firstRow = Math.floor(-origin / step)
       canvas.width = Math.ceil(width * density)
       canvas.height = Math.ceil(height * density)
       ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
+      ctx.translate(0, origin)
 
       lines = []
       const margin = amplitude + spacing * 2
       for (let x = -margin; x <= width + margin; x += spacing) {
         const line = []
-        for (let i = 0; i <= Math.ceil(height / step) + 1; i++) {
+        for (let i = firstRow; i <= Math.ceil((height - origin) / step) + 1; i++) {
           // Every bend lands exactly on a sample, including after resizing.
-          const phase = (i % (2 * subdivisions)) / subdivisions
+          const phase = (Math.abs(i) % (2 * subdivisions)) / subdivisions
           const shift = amplitude * (1 - 2 * Math.abs(phase - 1))
           line.push({ x: x + shift, y: i * step, offset: 0, velocity: 0 })
         }
@@ -112,9 +119,9 @@ export default function InteractiveBackground() {
       if (!distance) return
       const speed = distance / Math.max(1, time - previous.time)
       const force = (2 + Math.min(speed, 3)) * Math.min(distance, radius / 2)
-      const first = Math.max(0, Math.ceil((y - radius) / step))
+      const first = Math.max(0, Math.ceil((y - radius) / step) - firstRow)
       for (const line of lines) {
-        const last = Math.min(line.length - 1, Math.floor((y + radius) / step))
+        const last = Math.min(line.length - 1, Math.floor((y + radius) / step) - firstRow)
         for (let i = first; i <= last; i++) {
           const p = line[i]
           const delta = p.x - x
@@ -137,12 +144,15 @@ export default function InteractiveBackground() {
     }
 
     resize()
+    const observer = new ResizeObserver(resize)
+    observer.observe(canvas)
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', move, { passive: true })
     window.addEventListener('blur', resetPointer)
     document.documentElement.addEventListener('pointerleave', resetPointer)
     motion.addEventListener('change', resize)
     return () => {
+      observer.disconnect()
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', move)
@@ -158,7 +168,7 @@ export default function InteractiveBackground() {
       aria-hidden="true"
       style={{
         position: 'fixed',
-        inset: 0,
+        left: 0,
         width: '100%',
         height: '100%',
         pointerEvents: 'none',
