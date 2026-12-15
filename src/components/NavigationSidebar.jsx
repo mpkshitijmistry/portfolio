@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { touchFeedback } from './touchFeedback.js'
 import '../styles/NavigationSidebar.css'
 
@@ -38,7 +38,7 @@ export default function NavigationSidebar() {
   const [selected, setSelected] = useState(null)
   const toggle = useRef(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return
     function close(event) {
       if (event.key === 'Escape') {
@@ -95,8 +95,9 @@ export default function NavigationSidebar() {
                   if (!routes[label]) return setSelected(label)
                   setOpen(false)
                   toggle.current.focus({ preventScroll: true })
-                  location.hash = routes[label]
-                  window.scrollTo(0, 0)
+                  // Layout resets the incoming route. Don't jump the outgoing page first.
+                  if (location.pathname === routes[label]) window.scrollTo(0, 0)
+                  else location.hash = routes[label]
                 }}
               >
                 <svg aria-hidden="true" viewBox={`0 0 ${maxWidth} 80`} fillRule="evenodd">

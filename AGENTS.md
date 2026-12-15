@@ -62,21 +62,28 @@
 
 - Keep viewport-fit=cover, normal pinch zoom and theme-color #888888 in the shared index.html template. Paint html #888888 before React mounts and leave body transparent so the fixed negative-z canvas remains visible. Safari controls its own toolbar appearance.
 - Use --safe-top, --safe-right, --safe-bottom and --safe-left for text and controls. Keep the canvas, black navigation rail, expanded backdrop and angular sheets continuous. Never pad decorative surfaces away from the viewport edges. Match opening and returning hero clearance.
-- On coarse pointers, use 100lvh as a minimum decorative height for the canvas and navigation backgrounds. Match the canvas drawing height to its CSS box. Retain 100dvh for the hero and sticky stages, svh scroll travel and the existing loop geometry. Preserve fixed control dimensions, playback and native scrolling.
+- On coarse pointers, use 100lvh as a minimum decorative height for the canvas and navigation backgrounds. Match the canvas drawing height to its CSS box. Retain 100dvh for both heroes and the closing stage, svh scroll travel and the existing loop geometry. Preserve fixed control dimensions, playback and native scrolling.
 - Check portrait and landscape with browser controls shown and collapsed on physical iPhone Safari. Chromium inset emulation cannot verify native toolbar tint, overscroll or momentum scrolling.
 
 ## Mobile Phase 01.1 — Decorative coverage and readable content
 
 - A large viewport height alone does not paint above a fixed origin. Extend the canvas, rail and panel backdrop by the shared top and bottom bleed. On touch WebKit use at least 64 CSS pixels per edge as a paint allowance even with zero insets. This is not a toolbar measurement. Keep controls and menu content aligned to the actual safe area.
 - Draw negative rows on the original grid and keep pointer coordinates relative to the viewport. Observe the canvas box, skip unchanged backing sizes and never repaint the pattern on scroll.
-- Keep native document scrolling. Clip readable layers to the reported viewport and safe insets, leaving the angular polygons and fixed controls independent. Preserve pinch zoom. Safari may composite native tint or translucency outside the page's paintable region. Verify on a physical iPhone before claiming full coverage.
+- Keep native document scrolling and pinch zoom. Safari may composite native tint or translucency outside the page's paintable region. Verify on a physical iPhone before claiming full coverage.
 
 ## Mobile Phase 02 — Controls and reading space
 
 - Apply the mobile layout up to 600px wide and on coarse-pointer landscape screens up to 960px wide. Internal pages share 16px side padding. Never reserve a left column or reflow content on vinyl expansion.
-- Keep HOME fixed at the safe left and 8px below the safe top, 72–80px by 44px. Use the existing reading clip and document scroll padding to clear HOME and the player. Preserve the single document scroller.
+- Keep HOME fixed at the safe left and 8px below the safe top, 72–80px by 44px. Use static page padding and document scroll padding to clear HOME and the player. Preserve the single document scroller.
 - Use a 32–36px visual rail with a 44px wide toggle centred visually on the rail. The panel occupies 80% of the safe width remaining after the rail. Keep the canvas visible for backdrop inversion and temporarily hide and disable the underlying content and controls while open. Preserve Escape and scrollable short-screen navigation.
 - Anchor the 80px vinyl at the lower left, half exposed at the safe edge. Expand to 12px inside with a 64 by 44px playback control alongside. Leave 8px above the safe bottom on internal pages and 40px on HOME for both hero captions. Hide the player visually during text entry without unmounting audio. Use immediate touch feedback and keep desktop controls unchanged.
+
+## Mobile Phase 02.1 — Scroll stability
+
+- Do not restore the Phase 01.1 moving reading clip, Visual Viewport listeners or scroll-time measurement of ordinary page content. Retain intentional one-time reveals and synchronized angular masks. Avoid changing document height on field focus or blur. Keep 322px of usable internal width at 390px with zero horizontal insets.
+- On coarse pointers, reserve the large viewport height for the opening hero plus its trailing space and for the story stage. Keep both hero copies aligned at the dynamic viewport height. Preserve native momentum, scroll travel, keyboard endings and the forward-only reset. Keep mobile typography and marquee geometry independent of player expansion.
+- Observe actual canvas box changes and pixel density. Avoid reconstructing the backing store on toolbar-only resize events. Never introduce continuous polling or blanket compositing hints to mask jitter.
+- Compare production scroll profiles and desktop screenshots. Check every route, focused fields, rotating, fast direction changes, toolbar collapse and keyboard transitions on physical iPhone Safari before declaring native stability.
 
 ## Animation and interaction reference
 

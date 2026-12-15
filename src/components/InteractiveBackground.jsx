@@ -47,8 +47,11 @@ export default function InteractiveBackground() {
     }
 
     function resize(event) {
-      const box = canvas.getBoundingClientRect()
       const ratio = window.devicePixelRatio || 1
+      // ResizeObserver handles CSS box changes. Toolbar-only window events
+      // need no layout read when the backing density is unchanged.
+      if (event?.type === 'resize' && density === ratio && width === window.innerWidth) return
+      const box = canvas.getBoundingClientRect()
       const offset = -parseFloat(getComputedStyle(canvas).top)
       if (event?.type !== 'change' && width === window.innerWidth && height === box.height &&
           density === ratio && origin === offset) return

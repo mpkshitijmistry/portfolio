@@ -13,7 +13,7 @@
 }
 
 .home:has(+ .vinyl-player[data-expanded="true"]) .marquee {
-  left: calc(var(--safe-left) + clamp(78px, 15vw, 120px) + 34px);
+  left: calc(var(--safe-left) + var(--expanded-marquee, clamp(78px, 15vw, 120px) + 34px));
 }
 
 .marquee-track {
@@ -117,7 +117,7 @@
   }
 
   .home:has(+ .vinyl-player[data-expanded="true"]) .manifesto {
-    padding-left: calc(clamp(78px, 15vw, 120px) + 30px);
+    padding-left: var(--expanded-clearance, calc(clamp(78px, 15vw, 120px) + 30px));
   }
 
   .manifesto-link { flex: 1 0 100%; }

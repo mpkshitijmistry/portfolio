@@ -42,14 +42,14 @@ export default function AngularSurface({
       label.style.setProperty('--black-clip', `polygon(${local.join(',')})`)
     }
 
-    function draw(scrolling = false) {
+    function draw(scrolling = false, refresh = false) {
       frame = 0
       if (!distance) {
         contrast([[0, 0], [100, 0], [100, 100], [0, 100]])
         return
       }
       const progress = Math.min(1, Math.max(0, (window.scrollY - top) / distance))
-      if (previous === progress) return
+      if (!refresh && previous === progress) return
       const advancing = scrolling && progress > previous
       previous = progress
       const offset = sheetPosition(progress, interval, depth, width)
@@ -63,17 +63,23 @@ export default function AngularSurface({
     }
 
     function schedule() {
-      if (!frame && (distance > 0 || label)) frame = requestAnimationFrame(() => draw(true))
+      if (frame || (!distance && !label)) return
+      if (distance && ((previous === 0 && window.scrollY <= top) ||
+          (previous === 1 && window.scrollY >= top + distance))) return
+      frame = requestAnimationFrame(() => draw(true))
     }
 
     function measure() {
+      const pendingScroll = Boolean(frame)
       cancelAnimationFrame(frame)
       frame = 0
-      previous = undefined
-      top = track.getBoundingClientRect().top + window.scrollY
-      distance = motion.matches ? 0 : track.offsetHeight - layer.offsetHeight
+      const box = track.getBoundingClientRect()
+      top = box.top + window.scrollY
+      distance = motion.matches ? 0 : box.height - layer.getBoundingClientRect().height
       if (!distance) layer.style.removeProperty('clip-path')
-      draw()
+      // A resize can coincide with the final scroll frame of the forward loop.
+      // Refresh the mask even at unchanged progress, preserving scroll direction.
+      draw(pendingScroll, true)
     }
 
     const observer = new ResizeObserver(measure)

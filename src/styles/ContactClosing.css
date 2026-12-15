@@ -84,7 +84,7 @@
   .angular.closing.keyboard-end { --travel: 102svh; }
   .closing-content { padding-left: var(--record-space); }
   .home:has(+ .vinyl-player[data-expanded="true"]) .closing-content {
-    padding-left: calc(clamp(78px, 15vw, 120px) + 30px);
+    padding-left: var(--expanded-clearance, calc(clamp(78px, 15vw, 120px) + 30px));
   }
   .closing-link .closing-arrow { width: 36%; margin-top: 5vw; }
   .closing-pair { font-size: 10px; }
