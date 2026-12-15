@@ -41,6 +41,54 @@
   text-wrap: balance;
 }
 
+@media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .home {
+    --hero-height: min(81svh, 100svh - var(--safe-bottom) - 120px);
+    /* Put the toolkit title just below the expanded record's footprint. */
+    --hero-gap: max(0px, 100svh - var(--safe-bottom) - 48px - var(--hero-height));
+  }
+
+  .hero {
+    height: var(--hero-height);
+    margin-bottom: var(--hero-gap);
+    padding: max(16px, var(--safe-top)) 16px 16px;
+    row-gap: 12px;
+  }
+
+  .hero .hero__edges {
+    inset: auto;
+    font-size: clamp(10px, 2.85vw, 12px);
+  }
+
+  .hero__center { width: 100%; }
+
+  .hero p {
+    margin: clamp(14px, 2.4svh, 20px) auto 0;
+    max-width: 24em;
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+}
+
+@media (max-width: 600px) and (orientation: landscape),
+       (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .home {
+    --hero-height: 100svh;
+    --hero-gap: 0px;
+  }
+
+  .home .hero {
+    padding-block: max(8px, var(--safe-top)) max(8px, var(--safe-bottom));
+    row-gap: 6px;
+  }
+
+  /* Keep the lettering beside the lower-left disc and its playback control. */
+  .hero__center {
+    margin-left: 152px;
+    width: min(100% - 152px, 138svh);
+  }
+  .hero p { max-width: none; margin-top: 10px; font-size: 13px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 svg, .hero:where(:not([aria-hidden])) p, .hero:where(:not([aria-hidden])) .hero__edges {
     animation: uncover 580ms cubic-bezier(.76, 0, .18, 1) backwards;

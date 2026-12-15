@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import AngularSurface from './AngularSurface.jsx'
 import DisplayText from './DisplayText.jsx'
 import HeroSection from './HeroSection.jsx'
+import TechStack from './TechStack.jsx'
 import '../styles/ContactClosing.css'
 
 const interval = [0.48, 0.6]
@@ -73,7 +74,10 @@ export default function ContactClosing() {
         {copy => (
           <>
             <ClosingContent copy={copy} />
-            <HeroSection decorative />
+            <div className="closing-return" aria-hidden="true">
+              <HeroSection decorative />
+              {!copy && <TechStack decorative />}
+            </div>
           </>
         )}
       </AngularSurface>

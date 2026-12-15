@@ -2,7 +2,7 @@
   padding: var(--edge) var(--edge) var(--edge) max(var(--edge), var(--record-space));
 }
 
-.toolkit h2 {
+.toolkit-title {
   width: min(100%, 68vw);
 }
 

@@ -6,12 +6,19 @@
 
 .closing .angular-stage { overflow: clip; }
 .closing .closing-content { transform: translateY(var(--return-y, 0%)); }
-.closing .hero {
+.closing-return {
   position: absolute;
   inset: 0;
+  overflow: clip;
   transform: translateY(calc(100% + var(--return-y, 0%)));
   pointer-events: none;
   user-select: none;
+}
+
+.closing-return .toolkit { display: none; }
+
+@media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .closing-return .toolkit { display: block; }
 }
 
 .closing .angular-mask .hero__center svg:first-child { color: var(--paper); }
@@ -19,7 +26,7 @@
 .closing-top { display: none; }
 .angular.closing.keyboard-end { --travel: 129svh; }
 .keyboard-end .closing-content { transform: none; }
-.keyboard-end .hero { display: none; }
+.keyboard-end .closing-return { display: none; }
 
 .closing-content {
   box-sizing: border-box;
@@ -98,7 +105,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .angular.closing, .angular.closing.keyboard-end { --travel: 0px; }
-  .closing .hero { display: none; }
+  .closing-return { display: none; }
   .closing .closing-content { transform: none; padding-bottom: 84px; }
   .closing-top {
     display: block;

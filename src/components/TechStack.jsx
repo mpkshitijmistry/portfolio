@@ -19,9 +19,10 @@ const tools = [
   { id: 'github', name: 'GitHub', area: 'hub', hover: 'light', logo: 'github.svg' },
 ]
 
-function ToolkitTitle() {
+function ToolkitTitle({ decorative }) {
+  const Title = decorative ? 'div' : 'h2'
   return (
-    <h2 id="toolkit-title" aria-label="MY TOOLKIT.">
+    <Title className="toolkit-title" id={decorative ? undefined : 'toolkit-title'} aria-label="MY TOOLKIT.">
       <svg viewBox="0 0 695 80" fillRule="evenodd" aria-hidden="true">
         <path d="M0 0H34L46 39L58 0H92V80H68V39L55 80H37L24 39V80H0Z" />
         <path d="M96 0H123L133 25L143 0H168L145 48V80H120V48Z" />
@@ -34,15 +35,15 @@ function ToolkitTitle() {
         <path d="M493 0H518V30L537 0H566L539 38L567 80H536L518 49V80H493Z" />
         <path d="M571 0H596V80H571Z M600 0H666V22H646V80H620V22H600Z M670 56H695V80H670Z" />
       </svg>
-    </h2>
+    </Title>
   )
 }
 
-export default function TechStack() {
+export default function TechStack({ decorative = false }) {
   const section = useRef(null)
 
   useLayoutEffect(() => {
-    if (!window.IntersectionObserver) return
+    if (decorative || !window.IntersectionObserver) return
     const container = section.current
     container.classList.add('observing')
     const observer = new IntersectionObserver(entries => {
@@ -57,11 +58,11 @@ export default function TechStack() {
       observer.disconnect()
       container.classList.remove('observing')
     }
-  }, [])
+  }, [decorative])
 
   return (
-    <section className="toolkit" ref={section} aria-labelledby="toolkit-title">
-      <ToolkitTitle />
+    <section className="toolkit" ref={section} aria-labelledby={decorative ? undefined : 'toolkit-title'}>
+      <ToolkitTitle decorative={decorative} />
       <p>THE TOOLS I BUILD, EXPERIMENT AND LEARN WITH.</p>
       <ul>
         {tools.map(({ id, name, area, hover, logo }, index) => (

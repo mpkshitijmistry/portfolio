@@ -62,7 +62,7 @@
 
 - Keep viewport-fit=cover, normal pinch zoom and theme-color #888888 in the shared index.html template. Paint html #888888 before React mounts and leave body transparent so the fixed negative-z canvas remains visible. Safari controls its own toolbar appearance.
 - Use --safe-top, --safe-right, --safe-bottom and --safe-left for text and controls. Keep the canvas, black navigation rail, expanded backdrop and angular sheets continuous. Never pad decorative surfaces away from the viewport edges. Match opening and returning hero clearance.
-- On coarse pointers, use 100lvh as a minimum decorative height for the canvas and navigation backgrounds. Match the canvas drawing height to its CSS box. Retain 100dvh for both heroes and the closing stage, svh scroll travel and the existing loop geometry. Preserve fixed control dimensions, playback and native scrolling.
+- On coarse pointers, use 100lvh as a minimum decorative height for the canvas and navigation backgrounds. Match the canvas drawing height to its CSS box. Retain 100dvh for the closing stage, svh scroll travel and the existing loop geometry. Preserve fixed control dimensions, playback and native scrolling.
 - Check portrait and landscape with browser controls shown and collapsed on physical iPhone Safari. Chromium inset emulation cannot verify native toolbar tint, overscroll or momentum scrolling.
 
 ## Mobile Phase 01.1 — Decorative coverage and readable content
@@ -81,9 +81,15 @@
 ## Mobile Phase 02.1 — Scroll stability
 
 - Do not restore the Phase 01.1 moving reading clip, Visual Viewport listeners or scroll-time measurement of ordinary page content. Retain intentional one-time reveals and synchronized angular masks. Avoid changing document height on field focus or blur. Keep 322px of usable internal width at 390px with zero horizontal insets.
-- On coarse pointers, reserve the large viewport height for the opening hero plus its trailing space and for the story stage. Keep both hero copies aligned at the dynamic viewport height. Preserve native momentum, scroll travel, keyboard endings and the forward-only reset. Keep mobile typography and marquee geometry independent of player expansion.
+- On coarse pointers, reserve the large viewport height for the story stage. Match both hero copies using the Phase 03 dimensions. Preserve native momentum, scroll travel, keyboard endings and the forward-only reset. Keep mobile typography and marquee geometry independent of player expansion.
 - Observe actual canvas box changes and pixel density. Avoid reconstructing the backing store on toolbar-only resize events. Never introduce continuous polling or blanket compositing hints to mask jitter.
 - Compare production scroll profiles and desktop screenshots. Check every route, focused fields, rotating, fast direction changes, toolbar collapse and keyboard transitions on physical iPhone Safari before declaring native stability.
+
+## Mobile Phase 03 — Homepage hero
+
+- Use the Phase 02 phone breakpoints. Keep both HeroSection instances on the same stable CSS geometry. Portrait targets 81svh, capped to clear the fixed record on shorter screens. Give the original 5:1 word outlines 16px side clearance, preserve the tight line gap and balance the tagline. Landscape uses 100svh with stable space beside the expanded player.
+- Reserve the player clearance once between the bottom labels and MY TOOLKIT. The opening and returning views must include the same visible portion of the toolkit. Reuse TechStack for the hidden-from-assistive-technology return without an ID, observer or entrance reveal. Translate the full closing viewport so the shorter hero never enters early. Keep the desktop hero, toolkit grid and forward reset unchanged.
+- Check opening and returning positions with the player collapsed and expanded, five successive forward loops, reduced motion and matching desktop screenshots. Verify toolbar changes separately on a physical iPhone.
 
 ## Animation and interaction reference
 
@@ -111,7 +117,7 @@
 
 ## Homepage
 
-- The full-viewport hero retains the original KSHITIJ MISTRY lettering. KSHITIJ permanently uses #B84A39 as the sole decorative exception to the press-only rule. MISTRY stays #080808.
+- The full-viewport desktop hero and compact mobile hero retain the original KSHITIJ MISTRY lettering. KSHITIJ permanently uses #B84A39 as the sole decorative exception to the press-only rule. MISTRY stays #080808.
 
 - Centre the loader’s two stacked KNOK words and one oversized exclamation mark on their right as a single composition. The mark spans both lines and shares their inward mask. Preserve word size, line spacing, shutter and timing.
 - Start the looping Lifafa track at 30% volume when loading completes. If autoplay is blocked, retry on the first permitted interaction. Stop retries on playback or manual control and sync vinyl rotation to actual playback.
