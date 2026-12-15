@@ -91,6 +91,13 @@
 - Reserve the player clearance once between the bottom labels and MY TOOLKIT. The opening and returning views must include the same visible portion of the toolkit. Reuse TechStack for the hidden-from-assistive-technology return without an ID, observer or entrance reveal. Translate the full closing viewport so the shorter hero never enters early. Keep the desktop hero, toolkit grid and forward reset unchanged.
 - Check opening and returning positions with the player collapsed and expanded, five successive forward loops, reduced motion and matching desktop screenshots. Verify toolbar changes separately on a physical iPhone.
 
+## Mobile Phase 04 — Rendering performance
+
+- Profile production builds with matching viewport, insets, audio state and scroll sequences. Use at least five runs per critical range at normal and 4× CPU, reporting medians and spread. Separate trace overhead from frame tests. Compare all four desktop routes and intermediate masks. Chromium timing does not establish iPhone performance.
+- Keep the angular edges and progress intervals exact. Reuse the fully covered polygon while both edges are outside the stage. Bind moving nodes once per effect, update both copies from the same progress and restore CSS defaults on cleanup or reduced motion. Avoid inherited per-frame properties on ancestors of SVG lettering and the decorative toolkit.
+- Limit transform promotion to the two marquee strips on coarse pointers during their approach and travel. Release it outside that range. Preserve the complete return preview without IDs, observers or replayed reveals. Do not add continuous frames, idle polling or blanket layer promotion.
+- Preserve full canvas resolution, touch behaviour and spring timing. Check idle draws and React commits, hidden/visible playback continuity, control interactions and at least twenty consecutive forward resets with stable heap, listeners and DOM. Check physical Safari separately before claiming device improvements.
+
 ## Animation and interaction reference
 
 - Monument.tv is the primary animation and interaction reference for this entire portfolio.

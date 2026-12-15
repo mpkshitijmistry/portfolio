@@ -11,13 +11,14 @@ function sheetPosition(progress, [start, end], depth, width) {
   const leaving = 101 - width
   const to = -width - depth - 1
   if (progress < start) return from + (covered - from) * progress / start
-  if (end === 1) return covered
-  if (progress < end) return covered + (leaving - covered) * (progress - start) / (end - start)
+  // Both edges are offstage throughout the hold. Keep one fully covered
+  // polygon while the type moves, then resume at the original exit edge.
+  if (progress <= end) return covered
   return leaving + (to - leaving) * (progress - end) / (1 - end)
 }
 
 export default function AngularSurface({
-  children, points = edge, interval = hold, reverse = false, className = '', onProgress, dark = false,
+  children, points = edge, interval = hold, reverse = false, className = '', bindMotion, dark = false,
 }) {
   const region = useRef(null)
   const mask = useRef(null)
@@ -30,7 +31,8 @@ export default function AngularSurface({
     const width = 135 + depth
     const polygon = [...points, ...points.map(([x, y]) => [x + width, y]).reverse()]
     const label = dark && document.querySelector('.vinyl-player__mute')
-    let top, distance, frame, previous
+    const move = bindMotion?.(track)
+    let top, distance, frame, previous, lastOffset
 
     // Project the same polygon into the fixed label's local coordinates.
     function contrast(vertices) {
@@ -45,6 +47,7 @@ export default function AngularSurface({
     function draw(scrolling = false, refresh = false) {
       frame = 0
       if (!distance) {
+        if (refresh) move?.(0, false)
         contrast([[0, 0], [100, 0], [100, 100], [0, 100]])
         return
       }
@@ -53,13 +56,16 @@ export default function AngularSurface({
       const advancing = scrolling && progress > previous
       previous = progress
       const offset = sheetPosition(progress, interval, depth, width)
-      const vertices = polygon.map(([x, y]) => {
-        const position = x + offset
-        return [reverse ? 100 - position : position, y]
-      })
-      contrast(vertices)
-      layer.style.clipPath = `polygon(${vertices.map(([x, y]) => `${x}% ${y}%`).join(',')})`
-      onProgress?.(track, progress, advancing)
+      if (refresh || offset !== lastOffset) {
+        lastOffset = offset
+        const vertices = polygon.map(([x, y]) => {
+          const position = x + offset
+          return [reverse ? 100 - position : position, y]
+        })
+        contrast(vertices)
+        layer.style.clipPath = `polygon(${vertices.map(([x, y]) => `${x}% ${y}%`).join(',')})`
+      }
+      move?.(progress, advancing)
     }
 
     function schedule() {
@@ -95,6 +101,7 @@ export default function AngularSurface({
     motion.addEventListener('change', measure)
     window.addEventListener('scroll', schedule, { passive: true })
     return () => {
+      move?.(0, false)
       observer.disconnect()
       expansion.disconnect()
       if (label) {
@@ -105,7 +112,7 @@ export default function AngularSurface({
       window.removeEventListener('scroll', schedule)
       cancelAnimationFrame(frame)
     }
-  }, [points, interval, reverse, onProgress, dark])
+  }, [points, interval, reverse, bindMotion, dark])
 
   return (
     <section className={`angular ${className}`} ref={region}>

@@ -9,14 +9,21 @@ const interval = [0.48, 0.6]
 const keyboardInterval = [0.8, 1]
 const title = "LET'S MAKE IT HAPPEN."
 
-function returnHero(track, progress, advancing) {
-  // Leave one pixel of tolerance for rounding the document's scroll extent.
-  const matched = progress > 0.99 && track.getBoundingClientRect().bottom <= window.innerHeight + 1
-  const lift = matched ? 1 : Math.max(0, (progress - interval[1]) / (1 - interval[1]))
-  const correction = matched ? -track.firstElementChild.getBoundingClientRect().top : 0
-  track.style.setProperty('--return-y', `calc(${-100 * lift}% + ${correction}px)`)
-  if (advancing && matched) {
-    window.scrollTo({ top: 0, behavior: 'instant' })
+function bindReturn(track) {
+  const closing = track.querySelectorAll('.closing-content')
+  const returning = track.querySelectorAll('.closing-return')
+  let moving = false
+  return (progress, advancing) => {
+    if (!moving && progress <= interval[1]) return
+    moving = progress > interval[1]
+    // Leave one pixel of tolerance for rounding the document's scroll extent.
+    const matched = progress > 0.99 && track.getBoundingClientRect().bottom <= window.innerHeight + 1
+    const lift = matched ? 1 : Math.max(0, (progress - interval[1]) / (1 - interval[1]))
+    const correction = matched ? -track.firstElementChild.getBoundingClientRect().top : 0
+    const shift = `calc(${-100 * lift}% + ${correction}px)`
+    for (const node of closing) node.style.transform = moving ? `translateY(${shift})` : ''
+    for (const node of returning) node.style.transform = moving ? `translateY(calc(100% + ${shift}))` : ''
+    if (advancing && matched) window.scrollTo({ top: 0, behavior: 'instant' })
   }
 }
 
@@ -70,7 +77,7 @@ export default function ContactClosing() {
   return (
     <>
       <AngularSurface className={keyboard ? 'closing keyboard-end' : 'closing'}
-        interval={keyboard ? keyboardInterval : interval} onProgress={keyboard ? undefined : returnHero}>
+        interval={keyboard ? keyboardInterval : interval} bindMotion={keyboard ? undefined : bindReturn}>
         {copy => (
           <>
             <ClosingContent copy={copy} />

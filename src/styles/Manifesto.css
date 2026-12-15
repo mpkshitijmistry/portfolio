@@ -1,13 +1,13 @@
 .story { --travel: 410svh; }
 .story .angular-stage { overflow: clip; }
-.story .manifesto { transform: translateY(var(--lift, 0%)); }
+.story .manifesto { transform: translateY(0%); }
 
 .marquee {
   position: absolute;
   inset: 0 0 0 calc(var(--safe-left) + var(--record-space));
   display: grid;
   align-items: center;
-  transform: translateY(calc(100% + var(--lift, 0%)));
+  transform: translateY(100%);
   overflow: clip;
   pointer-events: none;
 }
@@ -19,10 +19,14 @@
 .marquee-track {
   display: flex;
   width: 600vw;
-  transform: translateX(var(--travel-x, 0%));
+  transform: translateX(0%);
 }
 
 .marquee-track svg { flex: 0 0 50%; }
+
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .story[data-marquee-active] .marquee-track { will-change: transform; }
+}
 
 @media (max-width: 700px) {
   .story { --travel: 320svh; }

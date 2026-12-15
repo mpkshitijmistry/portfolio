@@ -5,12 +5,12 @@
 }
 
 .closing .angular-stage { overflow: clip; }
-.closing .closing-content { transform: translateY(var(--return-y, 0%)); }
+.closing .closing-content { transform: translateY(0%); }
 .closing-return {
   position: absolute;
   inset: 0;
   overflow: clip;
-  transform: translateY(calc(100% + var(--return-y, 0%)));
+  transform: translateY(100%);
   pointer-events: none;
   user-select: none;
 }
