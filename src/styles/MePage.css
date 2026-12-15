@@ -188,14 +188,6 @@
     row-gap: 1vw;
   }
 
-  .me {
-    padding-inline: calc(clamp(39px, 7.5vw, 60px) + 10px) 12px;
-  }
-
-  .me:has(+ .vinyl-player[data-expanded="true"]) {
-    padding-left: calc(clamp(78px, 15vw, 120px) + 32px);
-  }
-
   .me-words button {
     min-height: 44px;
     padding-right: 11%;

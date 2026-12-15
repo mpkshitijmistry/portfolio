@@ -47,9 +47,20 @@ export default function NavigationSidebar() {
       }
     }
     const closeOnNavigation = () => setOpen(false)
+    const mobile = matchMedia('(max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape)')
+    const behind = document.querySelectorAll('main, #home-button, .vinyl-player')
+    function isolateMenu() {
+      behind.forEach(element => { element.inert = mobile.matches })
+    }
+    isolateMenu()
+    mobile.addEventListener('change', isolateMenu)
+    window.addEventListener('popstate', closeOnNavigation)
     window.addEventListener('keydown', close)
     window.addEventListener('hashchange', closeOnNavigation)
     return () => {
+      mobile.removeEventListener('change', isolateMenu)
+      behind.forEach(element => { element.inert = false })
+      window.removeEventListener('popstate', closeOnNavigation)
       window.removeEventListener('keydown', close)
       window.removeEventListener('hashchange', closeOnNavigation)
     }

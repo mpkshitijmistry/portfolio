@@ -104,6 +104,45 @@
   to { transform: rotate(1turn); }
 }
 
+@media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .vinyl-player {
+    --diameter: 80px;
+    top: auto;
+    bottom: calc(var(--safe-bottom) + 8px);
+    transform: translateX(-50%);
+  }
+
+  .vinyl-player[data-expanded="true"] { transform: translateX(12px); }
+  .vinyl-player button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .vinyl-player__mute {
+    top: 50%;
+    left: calc(100% + 4px);
+    transform: translateY(-50%);
+    min-width: 64px;
+    min-height: 44px;
+  }
+
+  .vinyl-player__record[data-touch-press] {
+    outline: 3px solid var(--color-accent);
+  }
+
+  .vinyl-player__mute[data-touch-press],
+  .vinyl-player__mute[data-touch-press] span { color: var(--color-accent); }
+
+  .contact:has(.inquiry-field :is(input, textarea):focus) + .vinyl-player,
+  .contact:has(.inquiry-field :is(input, textarea):focus) + .vinyl-player .vinyl-player__mute {
+    visibility: hidden;
+    transition: none;
+  }
+
+  /* Leave the opening and returning hero captions in their original positions. */
+  .home + .vinyl-player { bottom: calc(var(--safe-bottom) + 40px); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .vinyl-player__disc[data-playing="true"] {
     animation-play-state: running;

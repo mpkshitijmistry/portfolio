@@ -294,14 +294,6 @@
 }
 
 @media (max-width: 600px) {
-  .contact {
-    padding-inline: calc(clamp(39px, 7.5vw, 60px) + 10px) 12px;
-  }
-
-  .contact:has(+ .vinyl-player[data-expanded="true"]) {
-    padding-left: calc(clamp(78px, 15vw, 120px) + 32px);
-  }
-
   .contact-pair {
     align-items: start;
     font-size: 10px;

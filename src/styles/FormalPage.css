@@ -185,10 +185,6 @@
 }
 
 @media (max-width: 600px) {
-  .formal { padding-inline: 80px 12px; }
-  .formal:has(+ .vinyl-player[data-expanded="true"]) {
-    padding-left: calc(clamp(78px, 15vw, 120px) + 32px);
-  }
   .formal-photo { margin-top: 44px; }
 }
 

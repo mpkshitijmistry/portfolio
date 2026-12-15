@@ -4,6 +4,7 @@
 }
 
 :root {
+  --rail: max(44px, 4.5vw);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -12,7 +13,7 @@
 
 /* Keep body transparent above the negative-z canvas. The rail owns the right inset. */
 main {
-  margin-right: calc(max(44px, 4.5vw) + var(--safe-right));
+  margin-right: calc(var(--rail) + var(--safe-right));
 }
 
 main:not(.home), .home .hero, .home .toolkit {
@@ -30,6 +31,29 @@ main:not(.home) {
 }
 
 #root > canvas { top: 0; }
+
+@media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  :root {
+    --rail: clamp(32px, 10vw, 36px);
+    --home-clearance: calc(var(--safe-top) + 60px);
+    --player-clearance: calc(var(--safe-bottom) + 96px);
+  }
+
+  :root:has(#home-button) {
+    scroll-padding-block: var(--home-clearance) var(--player-clearance);
+  }
+
+  #home-button + main {
+    --read-start: var(--home-clearance);
+    --read-end: var(--player-clearance);
+    padding: calc(var(--read-start) + 8px) 16px calc(var(--read-end) + 8px);
+  }
+
+  /* Leave the keyboard and the focused field the available height. */
+  #home-button + .contact:has(.inquiry-field :is(input, textarea):focus) {
+    --read-end: var(--safe-bottom);
+  }
+}
 
 @media (pointer: coarse) {
   :root {

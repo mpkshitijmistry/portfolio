@@ -51,7 +51,7 @@ function usePageMetadata() {
 // must remain free to paint behind the safe areas.
 function useSafeContent(route) {
   useLayoutEffect(() => {
-    const touch = matchMedia('(pointer: coarse)')
+    const touch = matchMedia('(pointer: coarse), (max-width: 600px)')
     const viewport = window.visualViewport
     const main = document.querySelector('main')
     const layers = main.matches('.home')
@@ -69,7 +69,7 @@ function useSafeContent(route) {
       layers.forEach((layer, index) => {
         const { top, bottom } = boxes[index]
         layer.style.clipPath = touch.matches
-          ? `inset(calc(var(--safe-top) + ${start - top}px) -100vw calc(var(--safe-bottom) + ${bottom - end}px))`
+          ? `inset(calc(var(--read-start, var(--safe-top)) + ${start - top}px) -100vw calc(var(--read-end, var(--safe-bottom)) + ${bottom - end}px))`
           : ''
       })
     }

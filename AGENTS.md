@@ -71,6 +71,13 @@
 - Draw negative rows on the original grid and keep pointer coordinates relative to the viewport. Observe the canvas box, skip unchanged backing sizes and never repaint the pattern on scroll.
 - Keep native document scrolling. Clip readable layers to the reported viewport and safe insets, leaving the angular polygons and fixed controls independent. Preserve pinch zoom. Safari may composite native tint or translucency outside the page's paintable region. Verify on a physical iPhone before claiming full coverage.
 
+## Mobile Phase 02 — Controls and reading space
+
+- Apply the mobile layout up to 600px wide and on coarse-pointer landscape screens up to 960px wide. Internal pages share 16px side padding. Never reserve a left column or reflow content on vinyl expansion.
+- Keep HOME fixed at the safe left and 8px below the safe top, 72–80px by 44px. Use the existing reading clip and document scroll padding to clear HOME and the player. Preserve the single document scroller.
+- Use a 32–36px visual rail with a 44px wide toggle centred visually on the rail. The panel occupies 80% of the safe width remaining after the rail. Keep the canvas visible for backdrop inversion and temporarily hide and disable the underlying content and controls while open. Preserve Escape and scrollable short-screen navigation.
+- Anchor the 80px vinyl at the lower left, half exposed at the safe edge. Expand to 12px inside with a 64 by 44px playback control alongside. Leave 8px above the safe bottom on internal pages and 40px on HOME for both hero captions. Hide the player visually during text entry without unmounting audio. Use immediate touch feedback and keep desktop controls unchanged.
+
 ## Animation and interaction reference
 
 - Monument.tv is the primary animation and interaction reference for this entire portfolio.

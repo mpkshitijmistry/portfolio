@@ -1,5 +1,5 @@
 .sidebar {
-  --bar: max(44px, 4.5vw);
+  --bar: var(--rail);
   --panel: 25vw;
   --ease: cubic-bezier(.76, 0, .18, 1);
   position: fixed;
@@ -37,7 +37,7 @@
   height: auto;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .sidebar button:enabled:hover {
     color: var(--color-accent);
   }
@@ -135,4 +135,48 @@
   display: block;
   height: auto;
   background: transparent;
+}
+
+@media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .sidebar {
+    --panel: calc((100vw - var(--bar) - var(--safe-left) - var(--safe-right)) * .8);
+  }
+
+  .sidebar button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .sidebar > button {
+    right: 0;
+    box-sizing: border-box;
+    width: 44px;
+    padding-left: calc(44px - var(--bar));
+    background: transparent;
+  }
+
+  /* Keep the real canvas behind the inversion filter, without inverted page text. */
+  #root > :is(main, #home-button, .vinyl-player)[inert] {
+    opacity: 0;
+  }
+
+  .sidebar[data-open="true"]::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    touch-action: none;
+  }
+
+  #sidebar-panel { overscroll-behavior: contain; }
+
+  #sidebar-panel ul {
+    margin-top: calc(var(--bleed-top, 0px) + max(8svh, var(--safe-top)));
+    max-height: calc(100svh - max(8svh, var(--safe-top)) - var(--safe-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sidebar li button { min-height: 44px; }
+  .sidebar li svg { max-height: 17svh; }
 }
