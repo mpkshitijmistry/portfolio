@@ -52,7 +52,12 @@ function Panel({ active }) {
         }}>
         <div className="me-prompt" aria-hidden={shown !== null}>
           <h3>DIFFERENT PROBLEMS.<br />DIFFERENT TOOLS.<br />ONE CURIOUS MIND.</h3>
-          <p><span aria-hidden="true">←</span> Explore a word to discover more.</p>
+          <p>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M22 12H3M11 4L3 12L11 20" />
+            </svg>{' '}
+            Explore a word to discover more.
+          </p>
         </div>
         {capabilities.map(item => (
           <div key={item.word} aria-hidden={shown !== item}>
@@ -97,7 +102,10 @@ function Capabilities() {
               pointer.current = null
             }}>
             <DisplayText lineWidth={784}>{item.word}</DisplayText>
-            <span aria-hidden="true">↗</span>
+            <svg aria-hidden="true" width=".74em" height="1em" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" strokeWidth="2.4">
+              <path d="M3 21L21 3M5 3H21V19" />
+            </svg>
           </button>
         ))}
       </div>

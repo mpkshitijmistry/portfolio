@@ -3,10 +3,20 @@
   --panel: 25vw;
   --ease: cubic-bezier(.76, 0, .18, 1);
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: 0 var(--safe-right) 0 auto;
   width: var(--bar);
   z-index: 10;
   color: #eee9df;
+}
+
+/* The rail can paint behind browser insets. Its toggle stays in the safe box. */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--safe-right)) 0 0;
+  background: #080808;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .sidebar button {
@@ -18,6 +28,13 @@
   background: #080808;
   color: inherit;
   cursor: pointer;
+}
+
+.sidebar > button {
+  position: absolute;
+  top: var(--safe-top);
+  bottom: var(--safe-bottom);
+  height: auto;
 }
 
 @media (hover: hover) {
@@ -71,7 +88,7 @@
 
 .sidebar ul {
   list-style: none;
-  margin: 12vh 6% 0;
+  margin: max(12vh, var(--safe-top)) 6% var(--safe-bottom);
 }
 
 .sidebar li {
@@ -89,7 +106,18 @@
 @media (max-width: 900px) {
   .sidebar {
     /* Reserve space for the expanded vinyl and the toggle. */
-    --panel: min(225px, 100vw - var(--bar) - 110px);
+    --panel: min(225px, 100vw - var(--bar) - 110px - var(--safe-left) - var(--safe-right));
+  }
+}
+
+@media (pointer: coarse) {
+  .sidebar::before, #sidebar-panel {
+    min-height: 100lvh;
+  }
+
+  #sidebar-panel ul {
+    max-height: calc(100svh - max(12vh, var(--safe-top)) - var(--safe-bottom));
+    overflow-y: auto;
   }
 }
 

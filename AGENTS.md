@@ -12,6 +12,7 @@
 ## Design philosophy
 
 - Never use emojis anywhere in Project KM, including future components, headings, copy, navigation, buttons, fields, placeholders, validation, notifications and decoration. Minimal SVG arrows and functional monochromatic icons are permitted.
+- Use inline SVG with currentColor and aria-hidden="true" for decorative icons, including all ME arrows. Never rely on emoji-prone Unicode symbols or platform icon fonts. Preserve ordinary punctuation and meaningful text.
 
 - Prioritise originality and intentional design.
 - Avoid generic AI-generated website aesthetics.
@@ -56,6 +57,13 @@
 - The interactive grey and black zigzag background is approved and finalised.
 - Do not modify its colours, geometry, spacing, animation, spring physics or implementation unless the user explicitly requests the change.
 - Build all future components on top of the existing background.
+
+## Mobile Phase 01 — Safari viewport and safe areas
+
+- Keep viewport-fit=cover, normal pinch zoom and theme-color #888888 in the shared index.html template. Paint html #888888 before React mounts and leave body transparent so the fixed negative-z canvas remains visible. Safari controls its own toolbar appearance.
+- Use --safe-top, --safe-right, --safe-bottom and --safe-left for text and controls. Keep the canvas, black navigation rail, expanded backdrop and angular sheets continuous. Never pad decorative surfaces away from the viewport edges. Match opening and returning hero clearance.
+- On coarse pointers, use 100lvh as a minimum decorative height for the canvas and navigation backgrounds. Match the canvas drawing height to its CSS box. Retain 100dvh for the hero and sticky stages, svh scroll travel and the existing loop geometry. Preserve fixed control dimensions, playback and native scrolling.
+- Check portrait and landscape with browser controls shown and collapsed on physical iPhone Safari. Chromium inset emulation cannot verify native toolbar tint, overscroll or momentum scrolling.
 
 ## Animation and interaction reference
 

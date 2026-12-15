@@ -29,6 +29,7 @@
   align-content: center;
   gap: clamp(15px, 4svh, 60px);
   padding: 16px var(--edge) 16px calc(clamp(78px, 15vw, 120px) + 34px);
+  padding-block: max(16px, var(--safe-top), var(--safe-bottom));
 }
 
 .closing-pair {
@@ -102,6 +103,7 @@
   .closing-top {
     display: block;
     margin: -68px auto 0;
+    margin-bottom: var(--safe-bottom);
     position: relative;
     min-height: 44px;
     padding: 0 20px;

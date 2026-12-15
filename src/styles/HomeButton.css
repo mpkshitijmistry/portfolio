@@ -1,8 +1,8 @@
 #home-button {
   position: fixed;
   z-index: 5;
-  top: clamp(0px, 50dvh - 112px, 24px);
-  left: 0;
+  top: max(var(--safe-top), clamp(0px, 50dvh - 112px, 24px));
+  left: var(--safe-left);
   display: grid;
   place-items: center;
   width: clamp(96px, 14vw, 120px);

@@ -52,7 +52,8 @@ export default function InteractiveBackground() {
       pointer = null
       active.clear()
       width = window.innerWidth
-      height = window.innerHeight
+      // Match the extended mobile surface without stretching the zigzags.
+      height = canvas.clientHeight
       density = window.devicePixelRatio || 1
       canvas.width = Math.ceil(width * density)
       canvas.height = Math.ceil(height * density)

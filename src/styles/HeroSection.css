@@ -9,6 +9,8 @@
 }
 
 .hero__edges {
+  position: relative;
+  top: max(0px, var(--safe-top) - min(var(--edge), 4vh));
   display: flex;
   justify-content: space-between;
   gap: 6px;
@@ -17,6 +19,8 @@
 }
 
 .hero__edges:last-child {
+  top: auto;
+  bottom: max(0px, var(--safe-bottom) - min(var(--edge), 4vh));
   align-self: end;
 }
 
