@@ -118,6 +118,13 @@
 - Keep the original circular FORMAL photograph, bold ruled competencies, non-interactive projects and achievements, and original download and certificate destinations. Keep both actions at least 52px tall on phones.
 - Preserve native 16px text entry, labelled controls, 48px choice rows, 44px direct email target and the full CONTACT form. Pair fields in wide phone landscape. Never change document spacing on focus. Use mocked responses for verification. Verify native keyboard, toolbar, orientation and safe-area behaviour separately on physical Safari.
 
+## Mobile Phase 08 — Verification and design lock
+
+- Phase 07 at 8c4aee5 is the physically approved baseline. Keep all existing desktop and mobile designs, interactions, scroll allocations, native zoom and audio locked. Record defects with reproduction evidence and severity. Obtain approval before a visible compromise. Keep WORK unimplemented and the ME placeholder intact until explicitly requested.
+- For regression checks, compare production builds across all four routes at 320×568, 375×667, 390×844, 393×852, 430×932, 768×1024, 844×390, 1024×768, 1280×720, 1440×900 and 1920×1080. Match pointer modality, focus, safe insets and record angle. Include intermediate scroll positions and interaction states. Run at least 30 mobile and 10 desktop forward loops after warm-up. Compare five or more runs at normal and 4× CPU, including tail timings, slow frames, main-thread work, commits and canvas draws.
+- Phase 08 local checks found matching Chrome and Edge page heights with no horizontal overflow. Loop checks retained one canvas, one audio object and stable node and listener counts. Both browsers use Chromium. These results do not verify Firefox, WebKit, native Safari or real-user performance. The approved brick red on grey has limited contrast (1.45:1). Revisit accessibility with the owner before changing locked colours.
+- Keep QA submissions mocked, exclude secrets from evidence and keep indexing disabled until separately approved. Local verification does not establish live Vercel routing or email delivery.
+
 ## Animation and interaction reference
 
 - Monument.tv is the primary animation and interaction reference for this entire portfolio.
