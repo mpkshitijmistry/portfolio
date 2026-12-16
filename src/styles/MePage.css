@@ -198,6 +198,41 @@
   }
 }
 
+@media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .me {
+    --space: clamp(16px, 4.8vw, 22px);
+    line-height: 1.45;
+  }
+
+  .me h1 svg + svg { margin-top: 0; }
+  .me-label, .portrait { font-size: 12px; }
+  .portrait { width: min(76%, 264px); justify-self: center; }
+  .me-copy p:first-child { font-size: clamp(20px, 5.6vw, 24px); line-height: 1.2; }
+  .me-copy p + p { margin-top: 1em; }
+  .me-capabilities { margin-block: 36px 20px; padding-top: 16px; }
+  .me-explore { gap: 12px; }
+  .me-words button { min-height: 44px; padding-block: 3px; }
+  .me-panel { padding: clamp(14px, 4vw, 18px); line-height: 1.35; }
+  .me-panel__stack > div { gap: 12px; }
+  .me-panel__stack > div:not(.me-prompt) h3 {
+    font-size: clamp(22px, 6.4vw, 27px);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .me-tags { padding-top: 10px; }
+  .me > .me-row { gap: 4px; }
+}
+
+@media (pointer: coarse) and (min-width: 620px) and (max-width: 960px) and (orientation: landscape) {
+  .me h1 { max-width: 410px; }
+  .me-intro { grid-template-columns: 32fr 68fr; }
+  .portrait { width: 100%; }
+  .me-explore { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 18px; }
+  .me-words button { padding-right: 12%; }
+  .me-prompt svg { transform: none; }
+  .me-panel__stack > div:not(.me-prompt) h3 { font-size: 23px; }
+}
+
 @keyframes me-close {
   from { clip-path: inset(0); }
   to { clip-path: inset(0 0 100%); }

@@ -183,8 +183,33 @@
   .formal-index dd { margin-left: 1.6em; }
 }
 
-@media (max-width: 600px) {
-  .formal-photo { margin-top: 44px; }
+@media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .formal { --space: clamp(16px, 4.6vw, 20px); }
+  .formal-meta, .formal h2 { font-size: 12px; letter-spacing: normal; }
+  .formal-photo { width: clamp(112px, 34vw, 148px); }
+  .formal-role { font-size: clamp(13px, 3.7vw, 16px); }
+  .formal-role p { margin-top: 6px; font-size: 12px; }
+  .formal-action { width: min(100%, 322px); min-height: 52px; }
+  .formal-pair { gap: 10px; text-wrap: balance; }
+  .formal section, .formal address { margin-top: clamp(40px, 11vw, 52px); }
+  .formal-panel { padding: clamp(15px, 4.5vw, 20px); }
+  .formal-panel > div:last-child { padding-top: 12px; }
+  .formal-profile p { font-size: 18px; line-height: 1.36; margin-bottom: 1em; }
+  .formal-degree p { font-size: clamp(16px, 4.6vw, 19px); }
+  .formal-index > div { gap: 6px; padding-block: 15px; }
+  .formal-index dt { font-size: 17px; grid-template-columns: 28px 1fr; }
+  .formal-index dd { margin-left: 28px; }
+  .formal article h3 { max-width: 320px; }
+  .formal-stat h3 { max-width: 234px; margin-bottom: 12px; }
+  .formal address { flex-direction: column; gap: 14px; }
+  .formal address a { gap: 4px; align-content: center; }
+}
+
+@media (pointer: coarse) and (min-width: 620px) and (max-width: 960px) and (orientation: landscape) {
+  .formal-photo { width: 108px; }
+  .formal h1, .formal section > h3 { max-width: 480px; }
+  .formal-index > div { grid-template-columns: 42% 1fr; gap: 16px; }
+  .formal-index dd { margin-left: 0; }
 }
 
 @keyframes formal-portrait {

@@ -111,6 +111,13 @@
 - Keep one delegated passive gesture at a time. Cancel on movement over 8 CSS pixels, scrolling, a second pointer, cancellation, lost capture, route cleanup, page hiding or window blur. Never delay clicks, capture the pointer, prevent scrolling or intercept pinch zoom. Keep ME tap selection, form focus and checked values independent of transient feedback.
 - Compare desktop routes and interaction states, repeated touches, 20 forward loops and normal and throttled frame distributions. Check Safari swipe cancellation, hybrid input and keyboard transitions on real hardware before claiming device verification.
 
+## Mobile Phase 07 — Internal page layouts
+
+- Keep ME, FORMAL and CONTACT refinements scoped to their page styles at the Phase 02 breakpoints. Preserve 16px side padding, 322px of reading width at 390px, static HOME and player clearance, native scrolling and the approved homepage and desktop layouts. Use the wider landscape arrangements only on coarse pointers from 620px through 960px.
+- Centre the 4:5 ME placeholder at 76% of the column, capped at 264px. Preserve 44px capability targets and one stable panel sized by all entries. Use adjacent columns in wide phone landscape. Selection must never move the page or change panel height.
+- Keep the original circular FORMAL photograph, bold ruled competencies, non-interactive projects and achievements, and original download and certificate destinations. Keep both actions at least 52px tall on phones.
+- Preserve native 16px text entry, labelled controls, 48px choice rows, 44px direct email target and the full CONTACT form. Pair fields in wide phone landscape. Never change document spacing on focus. Use mocked responses for verification. Verify native keyboard, toolbar, orientation and safe-area behaviour separately on physical Safari.
+
 ## Animation and interaction reference
 
 - Monument.tv is the primary animation and interaction reference for this entire portfolio.
