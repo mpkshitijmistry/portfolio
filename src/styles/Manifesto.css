@@ -33,6 +33,17 @@
   .marquee-track { width: 780vw; }
 }
 
+@media (max-width: 600px) and (orientation: portrait) {
+  .story { --travel: 208svh; }
+  .marquee-track { width: 620vw; }
+}
+
+@media (max-width: 600px) and (orientation: landscape),
+       (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .story { --travel: 240svh; }
+  .marquee-track { width: min(480vw, 780svh); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .story { --travel: 0px; }
   .story .manifesto, .marquee, .marquee-track { transform: none; }
@@ -131,4 +142,36 @@
   .manifesto { gap: 8px; width: min(100%, 140svh + 100px); }
   .manifesto-end { gap: 6px; font-size: 14px; }
   .manifesto .manifesto-link { flex: initial; min-height: 44px; padding: 6px 10px; }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .home .story .manifesto {
+    --gap: clamp(18px, 3.4svh, 32px);
+    padding: var(--safe-top) 16px calc(var(--safe-bottom) + 80px);
+    gap: var(--gap);
+    font-size: clamp(11px, 3.1vw, 14px);
+  }
+
+  .manifesto-title { gap: 1.4vw; }
+  .manifesto-end {
+    font-size: clamp(16px, 4.6vw, 20px);
+    gap: var(--gap);
+  }
+  .manifesto-end p { text-wrap: balance; }
+  .manifesto .manifesto-link {
+    min-height: 52px;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: landscape),
+       (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .home .story .manifesto {
+    padding: 8px 16px 8px 168px;
+    width: min(100%, 138svh + 168px);
+    gap: 8px;
+  }
+  .manifesto-title { gap: 1svh; }
+  .manifesto .manifesto-link { flex: none; }
 }

@@ -103,10 +103,40 @@
   .closing-link .closing-arrow { width: 19%; margin: 0; }
 }
 
+@media (max-width: 600px) and (orientation: portrait) {
+  .angular.closing { --travel: 125svh; }
+  .angular.closing.keyboard-end { --travel: 75svh; }
+  .home .closing .closing-content {
+    padding: var(--safe-top) 16px calc(var(--safe-bottom) + 80px);
+    gap: clamp(20px, 3.6svh, 34px);
+  }
+  .closing-pair { font-size: clamp(10px, 2.9vw, 13px); }
+  .closing-pair:last-child span:last-child { max-width: 18em; }
+  .closing-link .closing-arrow { width: 46%; margin-top: 4vw; }
+}
+
+@media (max-width: 600px) and (orientation: landscape),
+       (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .angular.closing { --travel: 145svh; }
+  .angular.closing.keyboard-end { --travel: 87svh; }
+  .home .closing .closing-content {
+    width: min(100%, 128svh + 168px);
+    padding: 8px 16px max(8px, var(--safe-bottom)) 168px;
+    gap: 12px;
+  }
+  .closing-link .closing-arrow { width: 24%; margin-top: 0; }
+}
+
+/* Let the closing copy approach as the uncovered marquee clears the viewport. */
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference),
+       (pointer: coarse) and (max-width: 960px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .story + .closing { margin-top: -24svh; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .angular.closing, .angular.closing.keyboard-end { --travel: 0px; }
   .closing-return { display: none; }
-  .closing .closing-content { transform: none; padding-bottom: 84px; }
+  .home .closing .closing-content { transform: none; padding-bottom: 84px; }
   .closing-top {
     display: block;
     margin: -68px auto 0;
@@ -121,4 +151,12 @@
     cursor: pointer;
   }
   .closing-top:focus-visible { outline: 2px solid #eee9df; outline-offset: 3px; }
+
+  @media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+    .closing-top {
+      margin-right: 16px;
+      margin-top: -48px;
+      padding-inline: 12px;
+    }
+  }
 }

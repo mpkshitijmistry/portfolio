@@ -98,6 +98,12 @@
 - Limit transform promotion to the two marquee strips on coarse pointers during their approach and travel. Release it outside that range. Preserve the complete return preview without IDs, observers or replayed reveals. Do not add continuous frames, idle polling or blanket layer promotion.
 - Preserve full canvas resolution, touch behaviour and spring timing. Check idle draws and React commits, hidden/visible playback continuity, control interactions and at least twenty consecutive forward resets with stable heap, listeners and DOM. Check physical Safari separately before claiming device improvements.
 
+## Mobile Phase 05 — Toolkit and angular scrolling
+
+- At the Phase 02 breakpoints, use a filled six-column, nine-row portrait toolkit and twelve-column, ten-row landscape toolkit with 5px gaps. Keep React dominant, retain all 15 labels and monochrome logos and reuse the same grid in the returning hero. Mobile reveals use 350ms masks with 18ms stagger steps. Keep touch behaviour unchanged.
+- Mobile overrides the earlier travel values below. Use 208svh for the portrait story and 125svh for closing, or 240svh and 145svh in landscape. Keyboard closing travel is 75svh or 87svh respectively. Overlap the grey handoff by 24svh only with motion enabled. Preserve the existing sheet intervals, return alignment, native scroll and static reduced-motion ending.
+- Keep portrait manifesto and closing copy 16px from the sides with bottom clearance for the player. Reserve 168px on the left in landscape. Player expansion must not move the typography. Keep desktop compositions unchanged. Compare all four desktop routes and intermediate masks, and check native scrolling, safe areas and momentum on physical iPhone Safari.
+
 ## Animation and interaction reference
 
 - Monument.tv is the primary animation and interaction reference for this entire portfolio.
