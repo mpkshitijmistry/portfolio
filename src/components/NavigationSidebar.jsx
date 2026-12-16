@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { touchFeedback } from './touchFeedback.js'
 import '../styles/NavigationSidebar.css'
 
 const items = ['ME', 'WORK', 'CONTACT', 'FORMAL']
@@ -70,7 +69,6 @@ export default function NavigationSidebar() {
     <nav className="sidebar" aria-label="Main" data-open={open}>
       <button
         ref={toggle}
-        {...touchFeedback}
         type="button"
         aria-expanded={open}
         aria-controls="sidebar-panel"
@@ -88,7 +86,6 @@ export default function NavigationSidebar() {
               <button
                 type="button"
                 aria-label={label}
-                {...touchFeedback}
                 aria-pressed={routes[label] ? undefined : selected === label}
                 disabled={!open}
                 onClick={() => {

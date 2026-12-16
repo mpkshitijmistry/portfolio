@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { touchFeedback } from './touchFeedback.js'
 import '../styles/VinylPlayer.css'
 
 function play(audio, onBlocked) {
@@ -72,7 +71,6 @@ export default function VinylPlayer() {
       <button
         type="button"
         className="vinyl-player__record"
-        {...touchFeedback}
         aria-label={expanded ? 'Collapse music player' : 'Expand music player'}
         aria-expanded={expanded}
         onClick={toggleExpanded}
@@ -81,7 +79,7 @@ export default function VinylPlayer() {
           <img src="/images/lifafa.jpeg" alt="" draggable="false" />
         </span>
       </button>
-      <button type="button" className="vinyl-player__mute" {...touchFeedback} onClick={togglePlayback}>
+      <button type="button" className="vinyl-player__mute" onClick={togglePlayback}>
         {playing ? 'MUTE' : 'UNMUTE'}
         <span aria-hidden="true">{playing ? 'MUTE' : 'UNMUTE'}</span>
       </button>

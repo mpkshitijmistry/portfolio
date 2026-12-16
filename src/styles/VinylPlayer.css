@@ -8,7 +8,7 @@
   pointer-events: none;
 }
 
-.vinyl-player__mute:is(:active, [data-key-press]) span { color: inherit; }
+.vinyl-player__mute:is(:active:where([data-mouse] *), [data-key-press], [data-touch-press]) span { color: inherit; }
 
 .vinyl-player {
   --diameter: clamp(78px, 15vw, 120px);
@@ -42,6 +42,8 @@
   height: 100%;
   border-radius: 50%;
 }
+
+.vinyl-player__record[data-touch-press] { outline: 3px solid var(--color-accent); }
 
 .vinyl-player__mute {
   position: absolute;
@@ -125,13 +127,6 @@
     min-width: 64px;
     min-height: 44px;
   }
-
-  .vinyl-player__record[data-touch-press] {
-    outline: 3px solid var(--color-accent);
-  }
-
-  .vinyl-player__mute[data-touch-press],
-  .vinyl-player__mute[data-touch-press] span { color: var(--color-accent); }
 
   .contact:has(.inquiry-field :is(input, textarea):focus) + .vinyl-player,
   .contact:has(.inquiry-field :is(input, textarea):focus) + .vinyl-player .vinyl-player__mute {

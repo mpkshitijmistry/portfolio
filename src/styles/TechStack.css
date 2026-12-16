@@ -42,15 +42,13 @@
   gap: 5%;
 }
 
-@media (hover: hover) {
-  .toolkit li[data-hover="light"]:hover {
-    background: #eee9df;
-    color: #080808;
-  }
+.toolkit li[data-hover="light"]:is([data-touch-press], :hover:where([data-mouse] *)) {
+  background: #eee9df;
+  color: #080808;
+}
 
-  .toolkit li[data-hover="brick"]:hover {
-    background: var(--color-accent);
-  }
+.toolkit li[data-hover="brick"]:is([data-touch-press], :hover:where([data-mouse] *)) {
+  background: var(--color-accent);
 }
 
 .toolkit li span {

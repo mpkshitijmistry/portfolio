@@ -1,5 +1,4 @@
 import DisplayText from './DisplayText.jsx'
-import { touchFeedback } from './touchFeedback.js'
 import '../styles/HomeButton.css'
 
 function goHome(event) {
@@ -21,7 +20,7 @@ function goHome(event) {
 
 export default function HomeButton() {
   return (
-    <button type="button" id="home-button" aria-label="HOME" {...touchFeedback} onClick={goHome}>
+    <button type="button" id="home-button" aria-label="HOME" onClick={goHome}>
       <DisplayText>HOME</DisplayText>
     </button>
   )

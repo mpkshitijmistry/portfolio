@@ -113,16 +113,14 @@
   outline-offset: 4px;
 }
 
-.angular-stage:has(a:active) .manifesto-link {
+.angular-stage:has(a:is(:active:where([data-mouse] *), [data-touch-press])) .manifesto-link {
   background: var(--color-accent);
   color: var(--paper);
 }
 
-@media (hover: hover) {
-  .angular-stage:has(a:hover) .manifesto-link {
-    background: var(--color-accent);
-    color: var(--paper);
-  }
+.angular-stage:has(a:hover:where([data-mouse] *)) .manifesto-link {
+  background: var(--color-accent);
+  color: var(--paper);
 }
 
 @media (max-width: 760px) {

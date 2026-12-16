@@ -54,7 +54,8 @@
   text-decoration: none;
 }
 
-.formal .formal-action:is(a, button) { color: var(--paper); }
+.formal .formal-action:is(a, button),
+.formal a.formal-action[data-touch-press] { color: var(--paper); }
 .formal-action::before {
   content: '';
   position: absolute;
@@ -68,7 +69,7 @@
 .formal-action svg:first-child { min-width: 0; }
 .formal-action svg:last-child { width: 22px; flex: none; }
 .formal a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.formal a.formal-action:is(:hover, :focus-visible, :active)::before { background: var(--color-accent); }
+.formal a.formal-action:is(:hover:where([data-mouse] *), :focus-visible, :active:where([data-mouse] *), [data-touch-press])::before { background: var(--color-accent); }
 
 .formal-pair {
   display: flex;
@@ -154,18 +155,16 @@
 }
 
 .formal address a { display: grid; gap: 6px; min-height: 44px; color: inherit; text-decoration: none; }
-.formal address a:is(:hover, :focus-visible, :active) { color: var(--color-accent); }
+.formal address a:is(:hover:where([data-mouse] *), :focus-visible, :active:where([data-mouse] *), [data-touch-press]) { color: var(--color-accent); }
 
-@media (hover: hover) and (pointer: fine) {
-  .formal article:nth-child(odd):hover { background: var(--paper); color: var(--ink); }
-  .formal article:nth-child(even):hover { background: var(--color-accent); }
-  .formal article:hover > div:last-child {
-    border-top-color: color-mix(in srgb, currentColor 55%, transparent);
-  }
-
-  .formal-stat:nth-child(odd):hover { background: var(--paper); color: var(--ink); }
-  .formal-stat:nth-child(even):hover { background: var(--color-accent); }
+.formal article:nth-child(odd):is([data-touch-press], :hover:where([data-mouse] *)) { background: var(--paper); color: var(--ink); }
+.formal article:nth-child(even):is([data-touch-press], :hover:where([data-mouse] *)) { background: var(--color-accent); }
+.formal article:is([data-touch-press], :hover:where([data-mouse] *)) > div:last-child {
+  border-top-color: color-mix(in srgb, currentColor 55%, transparent);
 }
+
+.formal-stat:nth-child(odd):is([data-touch-press], :hover:where([data-mouse] *)) { background: var(--paper); color: var(--ink); }
+.formal-stat:nth-child(even):is([data-touch-press], :hover:where([data-mouse] *)) { background: var(--color-accent); }
 
 @container (max-width: 900px) {
   .formal-grid { grid-template-columns: 1fr; }

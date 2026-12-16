@@ -37,10 +37,8 @@
   height: auto;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .sidebar button:enabled:hover {
-    color: var(--color-accent);
-  }
+.sidebar button:enabled:hover:where([data-mouse] *) {
+  color: var(--color-accent);
 }
 
 .sidebar button[data-touch-press],

@@ -194,7 +194,7 @@
   text-align: left;
 }
 
-.contact form button.inquiry-send:is(:focus-visible, :active, [data-key-press]) {
+.contact form button.inquiry-send:is(:focus-visible, :active:where([data-mouse] *), [data-key-press], [data-touch-press]) {
   color: var(--paper);
   background: var(--color-accent);
 }
@@ -252,19 +252,19 @@
   color: var(--color-accent);
 }
 
-@media (hover: hover) {
-  .direct :is(a, button):hover, .inquiry-choice:hover input {
-    color: var(--color-accent);
-  }
+.direct :is(a, button):is([data-touch-press], :hover:where([data-mouse] *)),
+.inquiry-choice:is([data-touch-press], :hover:where([data-mouse] *)) input {
+  color: var(--color-accent);
+}
 
-  .inquiry-field:hover :is(input, textarea, select), .inquiry-choice:hover {
-    border-color: var(--color-accent);
-  }
+.inquiry-field:hover:where([data-mouse] *) :is(input, textarea, select),
+.inquiry-choice:is([data-touch-press], :hover:where([data-mouse] *)) {
+  border-color: var(--color-accent);
+}
 
-  .contact .inquiry-send:hover {
-    background: var(--color-accent);
-    color: var(--paper);
-  }
+.contact .inquiry-send:hover:where([data-mouse] *) {
+  background: var(--color-accent);
+  color: var(--paper);
 }
 
 @media (max-width: 900px) {

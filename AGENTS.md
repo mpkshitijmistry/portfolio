@@ -104,6 +104,13 @@
 - Mobile overrides the earlier travel values below. Use 208svh for the portrait story and 125svh for closing, or 240svh and 145svh in landscape. Keyboard closing travel is 75svh or 87svh respectively. Overlap the grey handoff by 24svh only with motion enabled. Preserve the existing sheet intervals, return alignment, native scroll and static reduced-motion ending.
 - Keep portrait manifesto and closing copy 16px from the sides with bottom clearance for the player. Reserve 168px on the left in landscape. Player expansion must not move the typography. Keep desktop compositions unchanged. Compare all four desktop routes and intermediate masks, and check native scrolling, safe areas and momentum on physical iPhone Safari.
 
+## Mobile Phase 06 — Touch colour interactions
+
+- Phase 06 extends the hover-only card rules below to deliberate touch presses. Match the existing cream and brick-red variants on the 15 toolkit cards, FORMAL projects and achievements. Keep them informational, without focus stops, click actions or lasting selection. Wait 65ms before showing card colour to filter quick swipes. Clear immediately on release.
+- Use the actual pointer type across phones, tablets and hybrids. Suppress synthetic touch hover until real mouse movement or a mouse press. Preserve mouse hover, visible keyboard focus and keyboard activation. Keep navigation, HOME, vinyl, links, form actions and contextual homepage CTA feedback immediate. Preserve native single-tap activation and both synchronized typography layers.
+- Keep one delegated passive gesture at a time. Cancel on movement over 8 CSS pixels, scrolling, a second pointer, cancellation, lost capture, route cleanup, page hiding or window blur. Never delay clicks, capture the pointer, prevent scrolling or intercept pinch zoom. Keep ME tap selection, form focus and checked values independent of transient feedback.
+- Compare desktop routes and interaction states, repeated touches, 20 forward loops and normal and throttled frame distributions. Check Safari swipe cancellation, hybrid input and keyboard transitions on real hardware before claiming device verification.
+
 ## Animation and interaction reference
 
 - Monument.tv is the primary animation and interaction reference for this entire portfolio.

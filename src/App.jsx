@@ -1,3 +1,4 @@
+import { bindTouchFeedback } from './components/touchFeedback.js'
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import MePage from './components/MePage.jsx'
 import FormalPage from './components/FormalPage.jsx'
@@ -50,6 +51,7 @@ function usePageMetadata() {
 function Layout({ route }) {
   const Page = internalPages[route]
   const previous = useRef(route)
+  useLayoutEffect(bindTouchFeedback, [route])
   useLayoutEffect(() => {
     if (previous.current === route) return
     previous.current = route

@@ -107,6 +107,6 @@ main:not(.home) {
   --color-accent: #B84A39;
 }
 
-:is(button, a[href], [role="button"]):not(.vinyl-player__record, :disabled, [aria-disabled="true"]):is(:active, [data-key-press]) {
+:is(button, a[href], [role="button"]):not(.vinyl-player__record, :disabled, [aria-disabled="true"]):is(:active:where([data-mouse] *), [data-key-press], [data-touch-press]) {
   color: var(--color-accent);
 }

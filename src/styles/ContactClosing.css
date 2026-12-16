@@ -73,18 +73,16 @@
   outline-offset: 5px;
 }
 
-.closing:has(a:is(:focus-visible, :active, [data-key-press])) .angular-mask .closing-link {
+.closing:has(a:is(:focus-visible, :active:where([data-mouse] *), [data-key-press], [data-touch-press])) .angular-mask .closing-link {
   color: var(--ink);
 }
 
-.closing:has(a:is(:focus-visible, :active, [data-key-press])) .closing-arrow {
+.closing:has(a:is(:focus-visible, :active:where([data-mouse] *), [data-key-press], [data-touch-press])) .closing-arrow {
   color: var(--paper);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .closing:has(a:hover) .angular-mask .closing-link { color: var(--ink); }
-  .closing:has(a:hover) .closing-arrow { color: var(--paper); }
-}
+.closing:has(a:hover:where([data-mouse] *)) .angular-mask .closing-link { color: var(--ink); }
+.closing:has(a:hover:where([data-mouse] *)) .closing-arrow { color: var(--paper); }
 
 @media (max-width: 760px) {
   .angular.closing { --travel: 170svh; }
