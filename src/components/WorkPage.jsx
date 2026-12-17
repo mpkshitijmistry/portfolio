@@ -1,5 +1,6 @@
 import DisplayText from './DisplayText.jsx'
 import HireSwipe from './work/HireSwipe.jsx'
+import FitVerse from './work/FitVerse.jsx'
 import '../styles/WorkPage.css'
 
 const projects = ['HireSwipe', 'FitVerse', 'TaskFlow']
@@ -47,6 +48,7 @@ export default function WorkPage() {
     <main className="work-exhibition" tabIndex={-1}>
       <div className="work"><WorkOpening /></div>
       <HireSwipe />
+      <FitVerse />
     </main>
   )
 }
