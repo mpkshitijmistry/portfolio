@@ -1,0 +1,89 @@
+/* Continue FitVerse under the shared entry mask. */
+.taskflow-backdrop {
+  background: var(--color-accent);
+  box-shadow: 0 -1px var(--color-accent);
+}
+
+.taskflow section, .taskflow figure { min-width: 0; }
+
+.taskflow h3, .taskflow-end, .taskflow figcaption, .taskflow footer strong {
+  font: 700 clamp(13px, 1vw, 18px)/1.3 Arial, sans-serif;
+}
+
+.taskflow h3, .taskflow-end {
+  border-top: 1px solid;
+  padding-top: .8em;
+}
+
+.taskflow h3 { margin-bottom: var(--space); }
+.taskflow figcaption { padding-block: .6em; }
+
+.taskflow-split, .taskflow-pair, .taskflow-phones, .taskflow-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space);
+}
+
+.taskflow-split { grid-template-columns: 1.4fr 1fr; }
+.taskflow-motto { align-self: center; }
+.taskflow-motto svg { display: block; }
+.taskflow-motto svg + svg { margin-top: 1%; }
+.taskflow-copy, .taskflow footer {
+  padding: clamp(16px, 2vw, 40px);
+  background: #080808;
+  color: #eee9df;
+}
+
+.taskflow-copy p + p { margin-top: 1em; }
+.taskflow-pair + .taskflow-pair { margin-top: var(--space); }
+.taskflow-phones { gap: calc(var(--space) / 2); max-width: calc(780px + var(--space) / 2); }
+.taskflow-phones figure { max-width: 390px; }
+
+.taskflow-features, .taskflow-tools { list-style: none; }
+.taskflow-features { row-gap: 0; }
+.taskflow-features li { border-bottom: 1px solid; padding-block: 1em; }
+.taskflow-features strong {
+  display: block;
+  font-size: clamp(17px, 1.65vw, 34px);
+  letter-spacing: -.035em;
+  margin-bottom: .2em;
+}
+
+.taskflow-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15em .55em;
+  font: 900 clamp(23px, 3.7vw, 74px)/1 Arial, sans-serif;
+  letter-spacing: -.055em;
+}
+
+.taskflow footer, .taskflow-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+
+.taskflow footer p { max-width: 58ch; }
+
+.taskflow :is(h2, .taskflow-motto, .taskflow-tools li):is(:hover:where([data-mouse] *), [data-touch-press]) {
+  color: var(--color-accent);
+  background: #eee9df;
+}
+
+.taskflow :is(h3, .taskflow-features li, figure):is(:hover:where([data-mouse] *), [data-touch-press]) {
+  background: var(--color-accent);
+  color: white;
+  outline: 3px solid var(--color-accent);
+}
+
+@media (max-width: 960px) {
+  .taskflow-split, .taskflow-pair, .taskflow-features { grid-template-columns: minmax(0, 1fr); }
+  .taskflow-pair { gap: 1em; }
+}
+
+@media (max-width: 600px) {
+  .taskflow-phones { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .taskflow-end { font-size: 12px; }
+}

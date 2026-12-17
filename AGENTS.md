@@ -260,3 +260,8 @@ Close with ALWAYS CURIOUS. ALWAYS EXPERIMENTING. and STILL FIGURING THINGS OUT.
 
 - Ordinary /work now continues from HireSwipe into the text-only FitVerse chapter. Keep the shared entry mask over black, instant cream and black feedback and the shared touch guard. End here until TaskFlow is approved.
 - FitVerse visuals and source are confidential. Never seek or publish project screenshots, assets, code or private implementation details. Omit mockups, placeholders, technology claims and unverified destinations. Calorie, sleep and step tracking and AI assistance represent intended capabilities only. Preserve the disclosure and in-development status.
+
+## WORK Phase 05 - TaskFlow
+
+- End /work after the third ProjectChapter, TaskFlow, on grey over the FitVerse red backing. Preserve the native entry mask, delegated touch guard, contrast-safe accent feedback, single-user assessment disclosure and 03 / 03 ending. No loop or additional closing composition.
+- Preserve the five approved, uncropped WebPs in public/images/work/taskflow with fictional tasks from the local minimal redesign at 1f2d321. The public taskflow repository shows the earlier interface at 615cb28. Keep repository and demo links absent until separately verified and approved. Storage is browser-local.

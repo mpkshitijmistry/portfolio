@@ -1,6 +1,7 @@
 const cards = '.toolkit li[data-hover], .formal article, .formal-stat, ' +
   '.hireswipe :is(h2, h3, h4, .chapter-meta span, li, p, img, figcaption), ' +
-  '.fitverse :is(h2, h3, .chapter-meta span, li, p)'
+  '.fitverse :is(h2, h3, .chapter-meta span, li, p), ' +
+  '.taskflow :is(h2, h3, li, figure, .taskflow-motto)'
 const controls = 'button:enabled, a[href], .inquiry-choice'
 
 // One active gesture for the mounted route. Native clicks still own activation.
