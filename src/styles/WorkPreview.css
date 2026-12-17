@@ -1,0 +1,28 @@
+#home-button + main.work-preview {
+  padding: 0;
+}
+
+.work-preview .work {
+  --edge: clamp(16px, 2.5vw, 48px);
+  padding-block: max(var(--safe-top), var(--edge)) max(var(--safe-bottom), var(--edge));
+}
+
+.work-preview + .vinyl-player[data-expanded="true"] .vinyl-player__mute {
+  background: #eee9df;
+}
+
+.preview-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1px solid currentColor;
+  text-align: center;
+  font: 700 clamp(11px, 1vw, 18px)/1.3 Arial, sans-serif;
+  background: var(--chapter-text);
+}
+
+@media (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+  .work-preview .work {
+    padding: calc(var(--home-clearance) + 8px) 16px calc(var(--player-clearance) + 8px);
+  }
+}

@@ -239,4 +239,18 @@ Close with ALWAYS CURIOUS. ALWAYS EXPERIMENTING. and STILL FIGURING THINGS OUT.
 - Serve /work and normalize #/work through the shared router. Keep the shared HOME, sidebar, background, loader and vinyl lifecycle. Preserve noindex defaults and exclude WORK from sitemap generation.
 - Keep 02 / SELECTED WORK opposite 2025 — 2026. Use the original DisplayText outlines for THINGS in near-black and I BUILD. in brick red. Reveal both lines and supporting copy with staggered clipping only when motion is enabled. Keep stable safe-area spacing and native scrolling.
 - Keep 03 / PROJECTS opposite the decorative SCROLL TO EXPLORE cue and monochrome inline SVG arrow. No artificial scroll distance, placeholder sections, links or Explore Project actions.
-- Future chapters follow WorkOpening in this order only: 01 HireSwipe, 02 FitVerse, 03 TaskFlow. PROJECT KM remains the portfolio identity. Wait for explicit approval before starting Phase 02.
+- Future chapters follow WorkOpening in this order only: 01 HireSwipe, 02 FitVerse, 03 TaskFlow. PROJECT KM remains the portfolio identity. The development architecture is documented below.
+
+## WORK Phase 02 - Development chapter architecture
+
+- The physically approved Phase 01 opening is locked. Run npm run dev and open /work?chapters directly for the isolated Vite preview. Keep preview code, styles and labelled development frames out of production bundles.
+- Keep 01 HireSwipe, 02 FitVerse and 03 TaskFlow in order. Never infer status, project facts or destinations. Wait for approval before starting another chapter.
+- ProjectChapter accepts a project with number, name, surface, foreground and optional textSurface. Supply only verified category, status, overview, purpose, implementation and technologies. Links require label, HTTPS href and verified set to true. Primary and supporting images require src, intrinsic width and height and meaningful alt, with optional srcSet and sizes. Configure layout.desktopColumns and layout.mobileColumns for the gallery and details.
+- Use one native view timeline per chapter, clipping the whole composition together. Preserve natural reverse scrolling, visible focus and the static reduced-motion and unsupported-browser fallbacks. Keep homepage AngularSurface unchanged.
+- Retain cream on black for HireSwipe and near-black on grey for TaskFlow. On FitVerse red, reserve cream for large bold type and use cream on black for small text. Keep imagery proportional and uncropped. Recheck contrast, loading, safe areas and device performance with real assets.
+
+## WORK Phase 03 - HireSwipe
+
+- Ordinary /work renders the unchanged opening followed by HireSwipe only. Keep the opening in its own full viewport track without stretching phone typography. Use the shared ProjectChapter view timeline over entry 0% to entry 60% so long chapters reveal within the first viewport. Keep native reverse scrolling and static fallbacks. No WORK loop or production placeholders.
+- Keep the six original WebPs in public/images/work/hireswipe. Desktop images are 1440 by 900 and mobile images are 390 by 844. The owner explicitly allows the embedded rocket in the original job creation screenshot only. Keep all portfolio text and controls emoji-free.
+- Preserve the two workspaces, feature list, mobile previews, nine technologies and development note. Demonstration data and match scores are illustrative. Never imply verified production flows, sole authorship or a live deployment. Link only to https://github.com/manavcodes656-hue/HireSwipe in a secure new tab. Leave the homepage and later chapters untouched until separately approved.

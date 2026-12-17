@@ -1,7 +1,11 @@
 import DisplayText from './DisplayText.jsx'
+import HireSwipe from './work/HireSwipe.jsx'
 import '../styles/WorkPage.css'
 
 const projects = ['HireSwipe', 'FitVerse', 'TaskFlow']
+const Preview = import.meta.env.DEV && new URLSearchParams(location.search).has('chapters')
+  ? (await import('./work/WorkPreview.jsx')).default
+  : null
 
 function WorkOpening() {
   return (
@@ -30,10 +34,19 @@ function WorkOpening() {
 }
 
 export default function WorkPage() {
+  if (Preview) {
+    return (
+      <main className="work-preview" tabIndex={-1}>
+        <div className="work"><WorkOpening /></div>
+        <Preview names={projects} />
+      </main>
+    )
+  }
+
   return (
-    <main className="work" tabIndex={-1}>
-      <WorkOpening />
-      {/* Future chapters follow the opening in projects order. */}
+    <main className="work-exhibition" tabIndex={-1}>
+      <div className="work"><WorkOpening /></div>
+      <HireSwipe />
     </main>
   )
 }
