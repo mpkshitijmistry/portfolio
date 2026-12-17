@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import '../styles/NavigationSidebar.css'
 
 const items = ['ME', 'WORK', 'CONTACT', 'FORMAL']
-const routes = { ME: '/me', CONTACT: '/contact', FORMAL: '/formal' }
+const routes = { ME: '/me', WORK: '/work', CONTACT: '/contact', FORMAL: '/formal' }
 
 // Same 80-unit cap height and stroke weights as the loader wordmark.
 const letters = {
@@ -34,7 +34,6 @@ const maxWidth = Math.max(...labels.map(item => item.width))
 
 export default function NavigationSidebar() {
   const [open, setOpen] = useState(false)
-  const [selected, setSelected] = useState(null)
   const toggle = useRef(null)
 
   useLayoutEffect(() => {
@@ -86,10 +85,8 @@ export default function NavigationSidebar() {
               <button
                 type="button"
                 aria-label={label}
-                aria-pressed={routes[label] ? undefined : selected === label}
                 disabled={!open}
                 onClick={() => {
-                  if (!routes[label]) return setSelected(label)
                   setOpen(false)
                   toggle.current.focus({ preventScroll: true })
                   // Layout resets the incoming route. Don't jump the outgoing page first.

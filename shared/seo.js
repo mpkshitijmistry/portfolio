@@ -15,6 +15,11 @@ export const pages = {
     title: 'Contact — Kshitij Mistry',
     description: 'Connect with Kshitij Mistry to discuss website development, software, data analytics, digital marketing, workflow automation or creative projects.',
   },
+  '/work': {
+    title: 'Selected Work — Kshitij Mistry',
+    description: 'Selected work by Kshitij Mistry from 2025 to 2026, featuring HireSwipe, FitVerse and TaskFlow.',
+    sitemap: false,
+  },
 }
 
 export function pagePath(path) {

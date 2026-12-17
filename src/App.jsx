@@ -1,5 +1,6 @@
 import { bindTouchFeedback } from './components/touchFeedback.js'
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import WorkPage from './components/WorkPage.jsx'
 import MePage from './components/MePage.jsx'
 import FormalPage from './components/FormalPage.jsx'
 import ContactPage from './components/ContactPage.jsx'
@@ -23,7 +24,7 @@ function subscribe(onChange) {
   }
 }
 
-const internalPages = { '/me': MePage, '/contact': ContactPage, '/formal': FormalPage }
+const internalPages = { '/me': MePage, '/work': WorkPage, '/contact': ContactPage, '/formal': FormalPage }
 
 function currentRoute() {
   const legacy = location.hash.slice(1)

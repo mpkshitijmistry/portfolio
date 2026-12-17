@@ -28,10 +28,11 @@ test('development, preview and unconfigured production stay noindex', () => {
 
 test('production emits one consistent head per public route and only those sitemap URLs', () => {
   const files = generate({ VERCEL_ENV: 'production', SITE_ORIGIN: origin })
-  const paths = ['/', '/me', '/formal', '/contact']
+  const paths = ['/', '/me', '/formal', '/contact', '/work']
+  assert.equal(pages['/work'].title, 'Selected Work \u2014 Kshitij Mistry')
   assert.deepEqual(Object.keys(pages), paths)
   assert.equal(new Set(Object.values(pages).map(page => page.description)).size, paths.length)
-  assert.deepEqual([...files['sitemap.xml'].matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), paths.map(path => origin + path))
+  assert.deepEqual([...files['sitemap.xml'].matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), paths.filter(path => path !== '/work').map(path => origin + path))
   assert.ok(files['robots.txt'].includes('Sitemap: ' + origin + '/sitemap.xml'))
   for (const path of paths) {
     const html = files[(path === '/' ? 'index' : path.slice(1)) + '.html']

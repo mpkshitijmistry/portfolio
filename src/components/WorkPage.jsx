@@ -1,0 +1,39 @@
+import DisplayText from './DisplayText.jsx'
+import '../styles/WorkPage.css'
+
+const projects = ['HireSwipe', 'FitVerse', 'TaskFlow']
+
+function WorkOpening() {
+  return (
+    <header className="work-opening">
+      <div className="work-row">
+        <span>02 / SELECTED WORK</span>
+        <span>2025 — 2026</span>
+      </div>
+      <div className="work-title">
+        <h1 aria-label="Things I build.">
+          <DisplayText>THINGS</DisplayText>
+          <DisplayText>I BUILD.</DisplayText>
+        </h1>
+        <p>DIFFERENT IDEAS. DIFFERENT CHALLENGES.<br />ALWAYS BUILDING SOMETHING.</p>
+      </div>
+      <div className="work-row">
+        <span>{String(projects.length).padStart(2, '0')} / PROJECTS</span>
+        <span aria-hidden="true">SCROLL TO EXPLORE
+          <svg viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 0h4v16l5-5 3 3-10 10L0 14l3-3 5 5Z" />
+          </svg>
+        </span>
+      </div>
+    </header>
+  )
+}
+
+export default function WorkPage() {
+  return (
+    <main className="work" tabIndex={-1}>
+      <WorkOpening />
+      {/* Future chapters follow the opening in projects order. */}
+    </main>
+  )
+}
