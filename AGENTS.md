@@ -265,3 +265,8 @@ Close with ALWAYS CURIOUS. ALWAYS EXPERIMENTING. and STILL FIGURING THINGS OUT.
 
 - End /work after the third ProjectChapter, TaskFlow, on grey over the FitVerse red backing. Preserve the native entry mask, delegated touch guard, contrast-safe accent feedback, single-user assessment disclosure and 03 / 03 ending. No loop or additional closing composition.
 - Preserve the five approved, uncropped WebPs in public/images/work/taskflow with fictional tasks from the local minimal redesign at 1f2d321. The public taskflow repository shows the earlier interface at 615cb28. Keep repository and demo links absent until separately verified and approved. Storage is browser-local.
+
+## WORK Phase 06 - Finite closing
+
+- Preserve TaskFlow’s 03 / 03 ending. Follow it with WorkClosing on near-black over grey, using the shared project-chapter view timeline, static fallbacks and one accessible #/contact link. Keep instant mouse, keyboard and touch feedback on the action and arrow. Keep the document scroll finite with native Home, End and reverse scrolling. Only HOME loops.
+- Keep /work noindex and excluded from the sitemap. After explicit launch approval, remove its indexable and sitemap opt-outs together in shared/seo.js, update tests/seo.test.js, configure the confirmed production origin as described above, rebuild and verify the live canonical, robots directives, social metadata and sitemap before submission.

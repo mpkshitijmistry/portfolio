@@ -43,6 +43,8 @@ test('production emits one consistent head per public route and only those sitem
     const schema = JSON.parse(html.match(/type="application\/ld\+json">(.*?)<\/script>/)[1])
     assert.equal(schema.url, origin + path)
     assert.equal(schema.name, pages[path].title)
+    const robots = path === '/work' ? 'noindex, nofollow' : 'index, follow'
+    assert.ok(html.includes(`name="robots" content="${robots}"`))
     assert.equal(schema['@context'], 'https://schema.org')
     assert.equal((schema.author || schema.mainEntity || schema.about)['@type'], 'Person')
   }

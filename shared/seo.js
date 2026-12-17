@@ -17,7 +17,8 @@ export const pages = {
   },
   '/work': {
     title: 'Selected Work — Kshitij Mistry',
-    description: 'Selected work by Kshitij Mistry from 2025 to 2026, featuring HireSwipe, FitVerse and TaskFlow.',
+    description: 'Explore selected projects by Kshitij Mistry, including HireSwipe, FitVerse and TaskFlow, spanning recruitment, fitness and productivity.',
+    indexable: false,
     sitemap: false,
   },
 }
@@ -57,7 +58,7 @@ export function pageHead(path, origin = '', image = '') {
   const { title, description } = pages[path]
   const tags = {
     description,
-    robots: origin ? 'index, follow' : 'noindex, nofollow',
+    robots: origin && pages[path].indexable !== false ? 'index, follow' : 'noindex, nofollow',
     'og:title': title,
     'og:description': description,
     'og:type': path === '/me' ? 'profile' : 'website',

@@ -35,6 +35,38 @@ function WorkOpening() {
   )
 }
 
+function WorkClosing() {
+  return (
+    <div className="work-closing-backdrop">
+      <section className="project-chapter work-closing">
+        <div className="work-row">
+          <span>ALWAYS BUILDING.</span>
+          <span>WHAT'S NEXT?</span>
+        </div>
+        <h2>
+          <a href="#/contact" aria-label="Your idea. My next project. Let's talk.">
+            <span className="work-closing-title">
+              <DisplayText lineWidth={628}>YOUR IDEA.</DisplayText>
+              <DisplayText lineWidth={628}>MY NEXT</DisplayText>
+              <DisplayText lineWidth={628}>PROJECT.</DisplayText>
+            </span>
+            <span className="work-closing-action">
+              LET'S TALK.
+              <svg aria-hidden="true" viewBox="0 0 200 96" fill="currentColor">
+                <path d="M0 33H137L103 0H151L200 48L151 96H103L137 63H0Z" />
+              </svg>
+            </span>
+          </a>
+        </h2>
+        <div className="work-row">
+          <span>VADODARA, INDIA</span>
+          <span>OPEN FOR CONVERSATIONS.</span>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 export default function WorkPage() {
   if (Preview) {
     return (
@@ -51,6 +83,7 @@ export default function WorkPage() {
       <HireSwipe />
       <FitVerse />
       <TaskFlow />
+      <WorkClosing />
     </main>
   )
 }
