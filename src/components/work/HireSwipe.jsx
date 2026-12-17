@@ -37,7 +37,7 @@ const features = [
 
 export default function HireSwipe() {
   return (
-    <ProjectChapter project={project}>
+    <ProjectChapter project={project} className="hireswipe">
       <section className="hire-section">
         <h3>01 / THE IDEA.</h3>
         <div className="hire-story">

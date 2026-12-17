@@ -124,3 +124,28 @@
     max-width: 390px;
   }
 }
+
+/* Only actual mouse use enables hover. Touch uses the shared swipe guard. */
+.hireswipe :is(h2, h4, .hire-tools li):is(:hover:where([data-mouse] *), [data-touch-press]) {
+  color: var(--color-accent);
+}
+
+/* Small type needs stronger contrast than brick red on near-black. */
+.hireswipe :is(.chapter-meta span, h3, .hire-features li, figcaption):is(:hover:where([data-mouse] *), [data-touch-press]) {
+  color: #fff;
+  background-color: var(--color-accent);
+}
+
+.hireswipe p:is(:hover:where([data-mouse] *), [data-touch-press]) {
+  text-decoration: underline var(--color-accent) 2px;
+  text-underline-offset: .16em;
+}
+
+.hireswipe img:is(:hover:where([data-mouse] *), [data-touch-press]) {
+  outline: 3px solid var(--color-accent);
+}
+
+.hireswipe .chapter-info a:is(:hover:where([data-mouse] *), :focus-visible, [data-touch-press], [data-key-press]) {
+  color: var(--color-accent);
+  background: #fff;
+}

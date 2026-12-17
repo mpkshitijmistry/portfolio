@@ -36,11 +36,11 @@ function ProjectInformation({ project }) {
   )
 }
 
-export default function ProjectChapter({ project, children }) {
+export default function ProjectChapter({ project, children, className }) {
   const { number, name, category, status, primary, supporting, layout,
     surface, foreground, textSurface } = project
   return (
-    <section className="project-chapter" style={{
+    <section className={className ? `project-chapter ${className}` : 'project-chapter'} style={{
       backgroundColor: surface,
       color: foreground,
       '--chapter-text': textSurface,
