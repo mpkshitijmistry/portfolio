@@ -276,3 +276,8 @@ Close with ALWAYS CURIOUS. ALWAYS EXPERIMENTING. and STILL FIGURING THINGS OUT.
 - Keep the sequence HeroSection, TechStack, Manifesto with marquee and black exit, SelectedWork on the restored canvas, ContactClosing with red entrance and forward-only return. Keep SelectedWork in normal flow. The existing AngularSurface measurements include its height. Never add a second canvas, scroll loop or project images to HOME.
 - Use the shared work/projects.js order and one real link per row. /work#hireswipe, /work#fitverse and /work#taskflow focus the matching ProjectChapter after mount. Preserve native modified clicks, legacy hash routes, the persistent player and the ordinary /work opening for EXPLORE MY WORK. Chapter fragments share WORK metadata and stay out of the sitemap.
 - Keep the one-time clipping reveals, visible keyboard focus and immediate delegated touch feedback. HireSwipe turns brick red, FitVerse turns cream with near-black lettering and TaskFlow turns near-black with a red arrow. Keep the FitVerse preview text-only. Preserve the finite WORK ending.
+
+## Phase 07.1 - Chapter alignment and refresh
+
+- Align the chapter surface to the viewport edge. Its content already clears HOME. Keep native fragment offsets consistent with the router and release initial resize alignment on user input. Verify chapter bounds and actual mask progress with the document focused, including after rotation.
+- Restore a matching tab entry after the loader mounts the page. Leave cached documents to native restoration. Reserve the final TaskFlow phone figure widths before lazy images load. Check the rail and canvas separately on physical Safari before declaring edge coverage resolved.

@@ -13,6 +13,13 @@
   overflow-wrap: anywhere;
 }
 
+/* Native fragment jumps must agree with the router, including on reload. */
+@media (pointer: coarse), (max-width: 600px) {
+  .work-exhibition .project-chapter[id] {
+    scroll-margin-top: calc(0px - var(--home-clearance, var(--safe-top)));
+  }
+}
+
 .chapter-meta, .chapter-info h3 {
   font: 700 clamp(13px, 1vw, 18px)/1.3 Arial, sans-serif;
   text-transform: uppercase;

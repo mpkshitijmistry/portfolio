@@ -37,7 +37,7 @@
 .taskflow-copy p + p { margin-top: 1em; }
 .taskflow-pair + .taskflow-pair { margin-top: var(--space); }
 .taskflow-phones { gap: calc(var(--space) / 2); max-width: calc(780px + var(--space) / 2); }
-.taskflow-phones figure { max-width: 390px; }
+.taskflow-phones figure { width: 100%; max-width: 390px; }
 
 .taskflow-features, .taskflow-tools { list-style: none; }
 .taskflow-features { row-gap: 0; }

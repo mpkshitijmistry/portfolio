@@ -53,21 +53,86 @@ function usePageMetadata() {
   return { route, chapter }
 }
 
+function positionKey() {
+  return 'km-scroll:' + (window.navigation?.currentEntry?.key ?? 'reload')
+}
+
+function rememberPosition(event) {
+  if (event.persisted) return
+  // Recompute an aligned chapter from its new layout instead of saving stale pixels.
+  const chapter = document.getElementById(location.hash.slice(1))
+  if (chapter?.matches('.work-exhibition .project-chapter') &&
+      Math.abs(chapter.getBoundingClientRect().top) < 1) return
+  // The loader temporarily removes the document's scroll range on reload.
+  const max = document.documentElement.scrollHeight - innerHeight
+  const position = { url: location.href, top: Math.max(0, scrollY), end: max > 0 && scrollY >= max - 1 }
+  try {
+    sessionStorage.setItem(positionKey(), JSON.stringify(position))
+  } catch {
+    // Storage may be unavailable in private browsing.
+  }
+}
+
+function readPosition() {
+  try {
+    const key = positionKey()
+    const saved = JSON.parse(sessionStorage.getItem(key))
+    sessionStorage.removeItem(key)
+    if (key === 'km-scroll:reload' && performance.getEntriesByType('navigation')[0]?.type !== 'reload') return
+    if (saved?.url === location.href) return saved
+  } catch {
+    // Fall back to the requested destination.
+  }
+}
+
+function openChapter(target) {
+  // The chapter's own padding already clears HOME.
+  target.focus({ preventScroll: true })
+  const align = () => {
+    const offset = target.getBoundingClientRect().top
+    if (offset > 0 || offset <= -1) {
+      window.scrollTo({ top: Math.ceil(offset + window.scrollY), behavior: 'instant' })
+    }
+  }
+  align()
+
+  // The opening track and earlier chapters can reflow on rotation. Only keep
+  // the initial landing aligned until the visitor takes control of scrolling.
+  const observer = new ResizeObserver(align)
+  observer.observe(target.closest('main'))
+  const input = new AbortController()
+  function release() {
+    observer.disconnect()
+    input.abort()
+  }
+  for (const type of ['pointerdown', 'wheel', 'keydown', 'pagehide']) {
+    window.addEventListener(type, release, { passive: true, capture: true, signal: input.signal })
+  }
+  return release
+}
+
 function Layout({ route, chapter }) {
   const Page = internalPages[route]
-  const previous = useRef(route)
+  const arrival = useRef()
   useLayoutEffect(bindTouchFeedback, [route])
   useLayoutEffect(() => {
-    if (previous.current === route && route !== '/work') return
-    previous.current = route
-    const target = chapter ? document.getElementById(chapter) : null
-    if (target?.matches('.work-exhibition .project-chapter')) {
-      target.scrollIntoView({ block: 'start', behavior: 'instant' })
-      target.focus({ preventScroll: true })
-    } else {
-      window.scrollTo(0, 0)
-      document.querySelector('main').focus({ preventScroll: true })
+    window.addEventListener('pagehide', rememberPosition)
+    return () => window.removeEventListener('pagehide', rememberPosition)
+  }, [])
+  useLayoutEffect(() => {
+    // Read storage once, even when StrictMode replays the mount effects.
+    if (arrival.current === undefined) arrival.current = { route, chapter, saved: readPosition() }
+    if (arrival.current?.route !== route || arrival.current.chapter !== chapter) arrival.current = null
+    const saved = arrival.current?.saved
+    if (saved) {
+      window.scrollTo({ top: saved.end ? document.documentElement.scrollHeight : saved.top, behavior: 'instant' })
+      return
     }
+    if (arrival.current && route !== '/work') return
+    const target = chapter ? document.getElementById(chapter) : null
+    if (target?.matches('.work-exhibition .project-chapter')) return openChapter(target)
+    window.scrollTo(0, 0)
+    document.querySelector('main').focus({ preventScroll: true })
   }, [route, chapter])
 
   return (
