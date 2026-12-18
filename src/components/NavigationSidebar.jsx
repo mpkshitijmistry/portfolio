@@ -90,7 +90,7 @@ export default function NavigationSidebar() {
                   setOpen(false)
                   toggle.current.focus({ preventScroll: true })
                   // Layout resets the incoming route. Don't jump the outgoing page first.
-                  if (location.pathname === routes[label]) window.scrollTo(0, 0)
+                  if (location.pathname === routes[label] && !location.hash) window.scrollTo(0, 0)
                   else location.hash = routes[label]
                 }}
               >

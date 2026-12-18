@@ -80,7 +80,7 @@
    Mask one subtree, including the imagery, without a duplicate text layer. */
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 60%) {
   @media (prefers-reduced-motion: no-preference) {
-    .project-chapter:not(:focus-within) {
+    .project-chapter:not(:focus-within), .project-chapter:focus {
       animation: chapter-entry linear both;
       animation-timeline: view(block 0px);
       animation-range: entry 0% entry 60%;

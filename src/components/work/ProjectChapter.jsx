@@ -40,7 +40,8 @@ export default function ProjectChapter({ project, children, className }) {
   const { number, name, category, status, primary, supporting, layout,
     surface, foreground, textSurface } = project
   return (
-    <section className={className ? `project-chapter ${className}` : 'project-chapter'} style={{
+    <section id={className} tabIndex={className ? -1 : undefined} aria-label={name}
+      className={className ? `project-chapter ${className}` : 'project-chapter'} style={{
       backgroundColor: surface,
       color: foreground,
       '--chapter-text': textSurface,

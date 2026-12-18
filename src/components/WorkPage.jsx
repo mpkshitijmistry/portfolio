@@ -2,9 +2,9 @@ import DisplayText from './DisplayText.jsx'
 import HireSwipe from './work/HireSwipe.jsx'
 import FitVerse from './work/FitVerse.jsx'
 import TaskFlow from './work/TaskFlow.jsx'
+import { projects } from './work/projects.js'
 import '../styles/WorkPage.css'
 
-const projects = ['HireSwipe', 'FitVerse', 'TaskFlow']
 const Preview = import.meta.env.DEV && new URLSearchParams(location.search).has('chapters')
   ? (await import('./work/WorkPreview.jsx')).default
   : null
@@ -72,7 +72,7 @@ export default function WorkPage() {
     return (
       <main className="work-preview" tabIndex={-1}>
         <div className="work"><WorkOpening /></div>
-        <Preview names={projects} />
+        <Preview names={projects.map(project => project.name)} />
       </main>
     )
   }

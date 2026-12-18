@@ -270,3 +270,9 @@ Close with ALWAYS CURIOUS. ALWAYS EXPERIMENTING. and STILL FIGURING THINGS OUT.
 
 - Preserve TaskFlow’s 03 / 03 ending. Follow it with WorkClosing on near-black over grey, using the shared project-chapter view timeline, static fallbacks and one accessible #/contact link. Keep instant mouse, keyboard and touch feedback on the action and arrow. Keep the document scroll finite with native Home, End and reverse scrolling. Only HOME loops.
 - Keep /work noindex and excluded from the sitemap. After explicit launch approval, remove its indexable and sitemap opt-outs together in shared/seo.js, update tests/seo.test.js, configure the confirmed production origin as described above, rebuild and verify the live canonical, robots directives, social metadata and sitemap before submission.
+
+## Homepage Phase 07 - Selected Work
+
+- Keep the sequence HeroSection, TechStack, Manifesto with marquee and black exit, SelectedWork on the restored canvas, ContactClosing with red entrance and forward-only return. Keep SelectedWork in normal flow. The existing AngularSurface measurements include its height. Never add a second canvas, scroll loop or project images to HOME.
+- Use the shared work/projects.js order and one real link per row. /work#hireswipe, /work#fitverse and /work#taskflow focus the matching ProjectChapter after mount. Preserve native modified clicks, legacy hash routes, the persistent player and the ordinary /work opening for EXPLORE MY WORK. Chapter fragments share WORK metadata and stay out of the sitemap.
+- Keep the one-time clipping reveals, visible keyboard focus and immediate delegated touch feedback. HireSwipe turns brick red, FitVerse turns cream with near-black lettering and TaskFlow turns near-black with a red arrow. Keep the FitVerse preview text-only. Preserve the finite WORK ending.

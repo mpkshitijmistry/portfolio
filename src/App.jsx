@@ -12,6 +12,7 @@ import LoadingScreen from './components/LoadingScreen.jsx'
 import HeroSection from './components/HeroSection.jsx'
 import TechStack from './components/TechStack.jsx'
 import Manifesto from './components/Manifesto.jsx'
+import SelectedWork from './components/SelectedWork.jsx'
 import ContactClosing from './components/ContactClosing.jsx'
 import { pages, pageHead, pagePath } from '../shared/seo.js'
 
@@ -28,11 +29,14 @@ const internalPages = { '/me': MePage, '/work': WorkPage, '/contact': ContactPag
 
 function currentRoute() {
   const legacy = location.hash.slice(1)
-  return Object.hasOwn(pages, legacy) ? legacy : pagePath(location.pathname)
+  if (Object.hasOwn(pages, legacy)) return legacy
+  const path = pagePath(location.pathname)
+  return path === '/work' ? path + location.hash : path
 }
 
 function usePageMetadata() {
-  const route = useSyncExternalStore(subscribe, currentRoute)
+  const destination = useSyncExternalStore(subscribe, currentRoute)
+  const [route, chapter] = destination.split('#')
   useLayoutEffect(() => {
     // Keep existing hash controls and bookmarks, but share the static page URL.
     if (location.hash === '#' + route) {
@@ -45,20 +49,26 @@ function usePageMetadata() {
     const image = head.querySelector('meta[property="og:image"]')?.content
     head.querySelectorAll('[data-km]').forEach(node => node.remove())
     head.insertAdjacentHTML('beforeend', pageHead(route, origin, image))
-  }, [route])
-  return route
+  }, [destination, route])
+  return { route, chapter }
 }
 
-function Layout({ route }) {
+function Layout({ route, chapter }) {
   const Page = internalPages[route]
   const previous = useRef(route)
   useLayoutEffect(bindTouchFeedback, [route])
   useLayoutEffect(() => {
-    if (previous.current === route) return
+    if (previous.current === route && route !== '/work') return
     previous.current = route
-    window.scrollTo(0, 0)
-    document.querySelector('main').focus({ preventScroll: true })
-  }, [route])
+    const target = chapter ? document.getElementById(chapter) : null
+    if (target?.matches('.work-exhibition .project-chapter')) {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' })
+      target.focus({ preventScroll: true })
+    } else {
+      window.scrollTo(0, 0)
+      document.querySelector('main').focus({ preventScroll: true })
+    }
+  }, [route, chapter])
 
   return (
     <>
@@ -68,6 +78,7 @@ function Layout({ route }) {
           <HeroSection />
           <TechStack />
           <Manifesto />
+          <SelectedWork />
           <ContactClosing />
         </main>
       )}
@@ -78,12 +89,12 @@ function Layout({ route }) {
 }
 
 export default function App() {
-  const route = usePageMetadata()
+  const { route, chapter } = usePageMetadata()
   return (
     <>
       <InteractiveBackground />
       <LoadingScreen>
-        <Layout route={route} />
+        <Layout route={route} chapter={chapter} />
       </LoadingScreen>
     </>
   )
